@@ -20,17 +20,83 @@ public static class OddEvenSorter
     {
         ArgumentNullException.ThrowIfNull(array);
 
+        if (!captureSteps)
+        {
+            return SortComparableFast(array, direction);
+        }
+
         return SortCore(
             array,
-            static (a, b) =>
-            {
-                if (a is null && b is null) return 0;
-                if (a is null) return -1;
-                if (b is null) return 1;
-                return a.CompareTo(b);
-            },
+            static (a, b) => CompareNullable(a, b),
             direction,
             captureSteps);
+    }
+
+    private static SortMetrics SortComparableFast<T>(T[] array, SortDirection direction)
+        where T : IComparable<T>
+    {
+        int n = array.Length;
+        long comparisons = 0;
+        long swaps = 0;
+        long passes = 0;
+        long cycles = 0;
+        bool ascending = direction == SortDirection.Ascending;
+
+        Stopwatch stopwatch = Stopwatch.StartNew();
+
+        if (n > 1)
+        {
+            bool isSorted = false;
+
+            while (!isSorted)
+            {
+                isSorted = true;
+                cycles++;
+
+                // Fase Impar: pares (1,2), (3,4), ...
+                passes++;
+                for (int i = 1; i <= n - 2; i += 2)
+                {
+                    comparisons++;
+                    int cmp = CompareNullable(array[i], array[i + 1]);
+                    if (ascending ? cmp > 0 : cmp < 0)
+                    {
+                        (array[i], array[i + 1]) = (array[i + 1], array[i]);
+                        swaps++;
+                        isSorted = false;
+                    }
+                }
+
+                // Fase Par: pares (0,1), (2,3), ...
+                passes++;
+                for (int i = 0; i <= n - 2; i += 2)
+                {
+                    comparisons++;
+                    int cmp = CompareNullable(array[i], array[i + 1]);
+                    if (ascending ? cmp > 0 : cmp < 0)
+                    {
+                        (array[i], array[i + 1]) = (array[i + 1], array[i]);
+                        swaps++;
+                        isSorted = false;
+                    }
+                }
+            }
+        }
+
+        stopwatch.Stop();
+
+        return new SortMetrics
+        {
+            ElementCount = n,
+            Direction = direction,
+            Comparisons = comparisons,
+            Swaps = swaps,
+            Passes = passes,
+            FullCycles = cycles,
+            ElapsedMilliseconds = stopwatch.Elapsed.TotalMilliseconds,
+            ElapsedTicks = stopwatch.ElapsedTicks,
+            IsValidated = IsSorted(array, direction)
+        };
     }
 
     /// <summary>
