@@ -1,42 +1,66 @@
 # Análisis y Benchmarking de Algoritmos de Ordenamiento: Odd-Even Sort (.NET 10)
 
-Proyecto Final — **Estructura de Datos** | **Ing. en Informática** | **TecNM Campus Monclova**
+Proyecto Final — **Estructura de Datos** | **Ingeniería en Informática** | **TecNM Campus Monclova**  
+**Alumno:** Brayan Giovanni Tovar Romo
 
-## Organización de la Solución por Carpetas y Clases
+## Descripción General
 
-La solución (`Algoritmo de Ordenamiento_Odd-Even Sort.slnx`) está organizada bajo **.NET 10** en cuatro proyectos y carpetas temáticas:
+Implementación propia desde cero del algoritmo **Odd-Even Sort** (*Brick Sort* / *Ordenamiento Par-Impar*) en **C# (.NET 10)**, acompañado de una aplicación de consola para pruebas de estrés (*benchmarking*), una aplicación de escritorio en Windows Forms con gráfica de barras paso a paso en reproducción lenta, y una suite de pruebas unitarias.
 
-1. **`OddEvenSort.Core`** (Biblioteca de clases compartida, `net10.0`):
-   - `Algorithms/OddEvenSorter.cs`: Implementación propia desde cero de **Odd-Even Sort** (`where T : IComparable<T>`, `Comparison<T>`, `IComparer<T>`, `IList<T>`), direccionalidad Ascendente/Descendente, instrumentación con `Stopwatch` y validación contra `Array.Sort` como referencia.
-   - `Models/`: `SortDirection.cs`, `DataScenario.cs`, `SupportedDataType.cs`, `SortStep.cs` y `SortMetrics.cs`.
-   - `Data/`: `DatasetGenerator.cs` y `DatasetParser.cs`.
+El ordenamiento principal no utiliza `Array.Sort()`, `List<T>.Sort()` ni LINQ `OrderBy()`. `Array.Sort()` se emplea únicamente como referencia externa de validación y comparación en las métricas de rendimiento.
 
-2. **`OddEvenSort.ConsoleBenchmark`** (Aplicación de Consola, `net10.0`):
-   - `Benchmarks/`: `BenchmarkRow.cs` y `BenchmarkRunner.cs` (pruebas de `100` a `100,000` elementos en escenarios `Ordenado`, `Casi Ordenado`, `Aleatorio`, `Invertido`, benchmark multi-tipo y correlación Big O).
-   - `UI/`: `ConsoleMenu.cs`.
-   - `Program.cs`: Punto de entrada y modos automáticos (`--auto`, `--full`, `--quick`).
+## Características Principales
 
-3. **`Algoritmo de Ordenamiento_Odd-Even Sort`** (Aplicación de Escritorio Windows Forms, `net10.0-windows`):
-   - `Forms/`: `Form1.cs`, `Form1.Designer.cs` (diseño limpio desde `Form1.cs [Design]`) y `Form1.resx`.
-   - `Rendering/`: `SortChartRenderer.cs` (gráfica de barras con fases Impar/Par e intercambios en reproducción lenta).
-   - `Program.cs`: Punto de entrada WinForms.
+- **Implementación genérica desde cero:** Soporte mediante `where T : IComparable<T>`, `Comparison<T>`, `IComparer<T>` e `IList<T>` para `int`, `double`, `decimal`, `char` y `string`.
+- **Direccionalidad:** Soporte para orden **Ascendente** (`0 → 9`, `A → Z`) y **Descendente** (`9 → 0`, `Z → A`).
+- **Instrumentación exacta:** Contadores exactos de comparaciones, intercambios, pasadas y ciclos completos, además de medición de tiempo en milisegundos y *ticks* con `System.Diagnostics.Stopwatch`.
+- **Visualización interactiva lenta (Windows Forms):** Gráfica de barras con código de color por fase (**Impar**, **Par**, **Intercambio**, **Ordenado**) y controles `Inicio`, `Atras`, `Reproducir` / `Pausar`, `Siguiente`, `Final` y selector de velocidad (`1500 ms` a `150 ms`).
+- **Benchmarking en Consola:** Pruebas en compilación `Release` para `100`, `1,000`, `10,000`, `50,000` (y `100,000`) elementos en escenarios `Ordenado`, `Casi Ordenado`, `Aleatorio` e `Invertido`, más tabla multi-tipo y correlación empírica con Big O.
 
-4. **`OddEvenSort.Tests`** (Pruebas unitarias xUnit, `net10.0`):
-   - `Algorithms/OddEvenSorterTests.cs` y `Data/DatasetParserTests.cs` (17 pruebas unitarias).
+## Complejidad Algorítmica
 
-5. **`Samples/`**:
-   - `datos_ejemplo_enteros.txt` y `datos_ejemplo_palabras.txt` para carga rápida en Windows Forms.
+| Escenario | Complejidad Temporal | Comparaciones | Intercambios |
+| :--- | :--- | :--- | :--- |
+| **Mejor caso** (arreglo ordenado) | $\Omega(n)$ | $n - 1$ | $0$ |
+| **Caso promedio** (datos aleatorios) | $\Theta(n^2)$ | $\approx n^2 / 2$ | $\approx n(n - 1) / 4$ |
+| **Peor caso** (arreglo invertido) | $O(n^2)$ | $\approx n^2 / 2$ | $n(n - 1) / 2$ |
+| **Complejidad espacial** | $O(1)$ | — | *In-place*, iterativo |
 
-## Ejecución Rápida
+## Organización de la Solución
+
+La solución (`Algoritmo de Ordenamiento_Odd-Even Sort.slnx`) está dividida por carpetas según la responsabilidad de cada clase:
+
+1. **`OddEvenSort.Core`** (`net10.0`)
+   - `Algorithms/OddEvenSorter.cs`
+   - `Models/`: `SortDirection.cs`, `DataScenario.cs`, `SupportedDataType.cs`, `SortStep.cs`, `SortMetrics.cs`
+   - `Data/`: `DatasetGenerator.cs`, `DatasetParser.cs`
+2. **`OddEvenSort.ConsoleBenchmark`** (`net10.0`)
+   - `Benchmarks/`: `BenchmarkRow.cs`, `BenchmarkRunner.cs`
+   - `UI/`: `ConsoleMenu.cs`
+   - `Program.cs`
+3. **`Algoritmo de Ordenamiento_Odd-Even Sort`** (`net10.0-windows`)
+   - `Forms/`: `Form1.cs`, `Form1.Designer.cs`, `Form1.resx`
+   - `Rendering/`: `SortChartRenderer.cs`
+   - `Program.cs`
+4. **`OddEvenSort.Tests`** (`net10.0`)
+   - `Algorithms/OddEvenSorterTests.cs`
+   - `Data/DatasetParserTests.cs`
+5. **`Samples/`**
+   - `datos_ejemplo_enteros.txt` y `datos_ejemplo_palabras.txt`
+
+## Compilación y Ejecución
 
 ```powershell
-# Ejecutar pruebas unitarias
+# Compilar toda la solución en Release
+dotnet build "Algoritmo de Ordenamiento_Odd-Even Sort.slnx" --configuration Release
+
+# Ejecutar pruebas unitarias (17 pruebas)
 dotnet test "OddEvenSort.Tests\OddEvenSort.Tests.csproj" --configuration Release
 
 # Ejecutar Benchmark de Consola (menú interactivo)
 dotnet run --configuration Release --project "OddEvenSort.ConsoleBenchmark\OddEvenSort.ConsoleBenchmark.csproj"
 
-# Ejecutar Benchmark de Consola en modo automático (hasta 50,000 elementos)
+# Ejecutar Benchmark de Consola en modo automático (100 a 50,000 elementos)
 dotnet run --configuration Release --project "OddEvenSort.ConsoleBenchmark\OddEvenSort.ConsoleBenchmark.csproj" -- --auto
 
 # Ejecutar Aplicación de Escritorio Windows Forms
