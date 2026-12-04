@@ -1,7 +1,8 @@
 using System.Diagnostics;
 using System.Globalization;
+using OddEvenSort.Core.Models;
 
-namespace OddEvenSort.Core;
+namespace OddEvenSort.Core.Algorithms;
 
 /// <summary>
 /// Implementación propia desde cero del algoritmo Odd-Even Sort (Brick Sort / Par-Impar)

@@ -1,4 +1,7 @@
-namespace OddEvenSort.Core;
+using OddEvenSort.Core.Algorithms;
+using OddEvenSort.Core.Models;
+
+namespace OddEvenSort.Core.Data;
 
 /// <summary>
 /// Generador de conjuntos de datos para pruebas interactivas y benchmarking.

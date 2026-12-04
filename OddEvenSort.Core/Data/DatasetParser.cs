@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace OddEvenSort.Core;
+namespace OddEvenSort.Core.Data;
 
 /// <summary>
 /// Analiza entradas de texto manuales o cargadas desde archivo hacia arreglos tipados.
