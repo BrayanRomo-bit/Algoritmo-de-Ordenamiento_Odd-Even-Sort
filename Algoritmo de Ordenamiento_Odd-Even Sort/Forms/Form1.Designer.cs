@@ -1,4 +1,4 @@
-namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
+namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort.Forms
 {
     partial class Form1
     {
