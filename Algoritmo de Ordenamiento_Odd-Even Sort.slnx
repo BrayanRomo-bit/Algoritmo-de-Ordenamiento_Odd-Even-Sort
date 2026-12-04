@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Algoritmo de Ordenamiento_Odd-Even Sort/Algoritmo de Ordenamiento_Odd-Even Sort.csproj" />
+  <Project Path="OddEvenSort.ConsoleBenchmark/OddEvenSort.ConsoleBenchmark.csproj" />
   <Project Path="OddEvenSort.Core/OddEvenSort.Core.csproj" />
   <Project Path="OddEvenSort.Tests/OddEvenSort.Tests.csproj" />
 </Solution>
