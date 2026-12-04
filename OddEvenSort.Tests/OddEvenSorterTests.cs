@@ -159,6 +159,26 @@ public class OddEvenSorterTests
         Assert.True(metrics.IsValidated);
         Assert.NotEmpty(metrics.Steps);
         Assert.Equal([1, 3, 4, 5, 8], data);
+        Assert.Equal(["5", "3", "8", "1", "4"], metrics.InitialElements);
+        Assert.Equal(5, metrics.InitialNormalizedValues.Length);
+
+        SortStep lastStep = metrics.Steps[^1];
+        Assert.Equal(["1", "3", "4", "5", "8"], lastStep.ElementsAfter);
+        Assert.Equal(metrics.Comparisons, lastStep.CumulativeComparisons);
+        Assert.Equal(metrics.Swaps, lastStep.CumulativeSwaps);
+    }
+
+    [Fact]
+    public void BuildVisualSnapshot_NormalizesNumericAndStringTypes()
+    {
+        var (_, intHeights) = OddEvenSorter.BuildVisualSnapshot([10, 20, 30]);
+        Assert.True(intHeights[0] < intHeights[1] && intHeights[1] < intHeights[2]);
+        Assert.InRange(intHeights[0], 0.14, 0.16);
+        Assert.InRange(intHeights[2], 0.99, 1.01);
+
+        var (_, strHeights) = OddEvenSorter.BuildVisualSnapshot(["zebra", "alfa", "alfa", "medio"]);
+        Assert.Equal(strHeights[1], strHeights[2]);
+        Assert.True(strHeights[1] < strHeights[3] && strHeights[3] < strHeights[0]);
     }
 
     [Fact]
