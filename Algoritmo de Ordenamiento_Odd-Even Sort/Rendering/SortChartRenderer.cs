@@ -4,9 +4,6 @@ using OddEvenSort.Core.Models;
 
 namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort.Rendering;
 
-/// <summary>
-/// Renderiza de forma limpia la gráfica de barras paso a paso para Odd-Even Sort.
-/// </summary>
 internal static class SortChartRenderer
 {
     private static readonly Color ColorBarNormal = Color.FromArgb(148, 163, 184);

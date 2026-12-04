@@ -3,9 +3,6 @@ using OddEvenSort.Core.Models;
 
 namespace OddEvenSort.Core.Data;
 
-/// <summary>
-/// Generador de conjuntos de datos para pruebas interactivas y benchmarking.
-/// </summary>
 public static class DatasetGenerator
 {
     private static readonly string[] SampleWords =
@@ -170,7 +167,6 @@ public static class DatasetGenerator
                 : $"pal_{i:D6}";
         }
 
-        // Ordenar alfabéticamente usando nuestra propia implementación si viene de SampleWords
         if (count <= 40)
         {
             OddEvenSorter.Sort(data, SortDirection.Ascending);
@@ -191,7 +187,7 @@ public static class DatasetGenerator
     private static void ApplyNearlySortedSwaps<T>(T[] data, Random rng)
     {
         if (data.Length < 2) return;
-        int swapCount = Math.Max(1, data.Length / 20); // ~5% de pares alterados localmente
+        int swapCount = Math.Max(1, data.Length / 20);
         for (int s = 0; s < swapCount; s++)
         {
             int idx = rng.Next(0, data.Length - 1);

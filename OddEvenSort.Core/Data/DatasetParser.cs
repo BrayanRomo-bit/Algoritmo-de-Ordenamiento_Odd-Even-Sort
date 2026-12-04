@@ -2,9 +2,6 @@ using System.Globalization;
 
 namespace OddEvenSort.Core.Data;
 
-/// <summary>
-/// Analiza entradas de texto manuales o cargadas desde archivo hacia arreglos tipados.
-/// </summary>
 public static class DatasetParser
 {
     private static readonly char[] Separators = [',', ';', '\r', '\n', '\t', ' '];
@@ -72,8 +69,6 @@ public static class DatasetParser
         string[] tokens = SplitTokens(rawText);
         if (tokens.Length == 0) throw new FormatException("No se encontraron caracteres para ordenar.");
 
-        // Si el usuario escribió una palabra junta sin separadores (ej. "ALGORITMO"),
-        // se divide por carácter individual; si usó separadores (ej. "Z, A, M"), cada token debe medir 1.
         if (tokens.Length == 1 && tokens[0].Length > 1)
         {
             return tokens[0].ToCharArray();

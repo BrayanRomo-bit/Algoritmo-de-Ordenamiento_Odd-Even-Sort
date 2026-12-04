@@ -1,8 +1,5 @@
 namespace OddEvenSort.Core.Models;
 
-/// <summary>
-/// Métricas exactas recolectadas durante una ejecución de Odd-Even Sort.
-/// </summary>
 public sealed class SortMetrics
 {
     public int ElementCount { get; init; }

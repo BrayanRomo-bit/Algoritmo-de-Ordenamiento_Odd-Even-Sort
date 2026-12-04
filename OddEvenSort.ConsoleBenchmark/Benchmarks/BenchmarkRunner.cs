@@ -5,9 +5,6 @@ using OddEvenSort.Core.Models;
 
 namespace OddEvenSort.ConsoleBenchmark.Benchmarks;
 
-/// <summary>
-/// Ejecuta las matrices de pruebas de estrés y correlación Big O para Odd-Even Sort.
-/// </summary>
 internal static class BenchmarkRunner
 {
     public static readonly int[] StandardSizes = [100, 1_000, 10_000, 50_000];

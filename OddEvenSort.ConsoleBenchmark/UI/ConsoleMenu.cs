@@ -4,9 +4,6 @@ using OddEvenSort.Core.Models;
 
 namespace OddEvenSort.ConsoleBenchmark.UI;
 
-/// <summary>
-/// Menú interactivo de consola para ejecutar benchmarks de Odd-Even Sort.
-/// </summary>
 internal static class ConsoleMenu
 {
     public static void Run()

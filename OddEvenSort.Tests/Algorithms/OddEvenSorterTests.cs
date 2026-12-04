@@ -147,7 +147,6 @@ public class OddEvenSorterTests
 
         Assert.True(metrics.IsValidated);
         Assert.Equal([1, 1, 2, 3, 3, 3], items.Select(x => x.Key).ToArray());
-        // Elementos con la misma clave conservan su orden relativo original
         Assert.Equal([1, 4], items.Where(x => x.Key == 1).Select(x => x.OriginalOrder).ToArray());
         Assert.Equal([0, 2, 5], items.Where(x => x.Key == 3).Select(x => x.OriginalOrder).ToArray());
     }

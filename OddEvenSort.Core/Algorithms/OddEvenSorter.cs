@@ -8,9 +8,6 @@ public static class OddEvenSorter
 {
     public const int MaxStepCaptureElements = 30;
 
-
-
-
     public static SortMetrics Sort<T>(
         T[] array,
         SortDirection direction = SortDirection.Ascending,
@@ -29,14 +26,6 @@ public static class OddEvenSorter
             direction,
             captureSteps);
     }
-
-
-
-
-
-
-
-
 
     private static SortMetrics SortComparableFast<T>(T[] array, SortDirection direction)
         where T : IComparable<T>
@@ -154,7 +143,6 @@ public static class OddEvenSorter
                 isSorted = true;
                 cycles++;
 
-                // Fase Impar: pares (1,2), (3,4), ...
                 passes++;
                 for (int i = 1; i <= n - 2; i += 2)
                 {
@@ -167,7 +155,6 @@ public static class OddEvenSorter
                     }
                 }
 
-                // Fase Par: pares (0,1), (2,3), ...
                 passes++;
                 for (int i = 0; i <= n - 2; i += 2)
                 {
@@ -245,7 +232,6 @@ public static class OddEvenSorter
                     isSorted = false;
                 }
 
-                // Fase Par: compara índices (0,1), (2,3), (4,5)...
                 passes++;
                 if (ExecutePhasePass(
                     array, comparison, direction, startIndex: 0, phaseName: "Par",
@@ -341,9 +327,6 @@ public static class OddEvenSorter
         return swappedInPhase;
     }
 
-    /// <summary>
-    /// Genera etiquetas de texto y alturas normalizadas [0.15, 1.0] para visualizar cualquier arreglo genérico.
-    /// </summary>
     public static (string[] Labels, double[] NormalizedValues) BuildVisualSnapshot<T>(
         T[] array,
         Comparison<T>? comparison = null)
@@ -387,7 +370,6 @@ public static class OddEvenSorter
             return (labels, normalized);
         }
 
-        // Para char, string u otros tipos comparables: asignar rango ordenado propio (sin usar Array.Sort)
         Comparison<T> cmp = comparison ?? Comparer<T>.Default.Compare;
         int[] order = new int[n];
         for (int i = 0; i < n; i++)
@@ -464,9 +446,6 @@ public static class OddEvenSorter
         _ => value.ToString() ?? "null"
     };
 
-    /// <summary>
-    /// Verifica si el arreglo o lista quedó ordenado en la dirección solicitada.
-    /// </summary>
     public static bool IsSorted<T>(IList<T> items, SortDirection direction = SortDirection.Ascending)
         where T : IComparable<T>
     {
@@ -480,9 +459,6 @@ public static class OddEvenSorter
         return true;
     }
 
-    /// <summary>
-    /// Verifica si el arreglo quedó ordenado según un delegado <see cref="Comparison{T}"/>.
-    /// </summary>
     public static bool IsSorted<T>(T[] array, Comparison<T> comparison, SortDirection direction)
     {
         for (int i = 0; i < array.Length - 1; i++)
@@ -495,10 +471,6 @@ public static class OddEvenSorter
         return true;
     }
 
-    /// <summary>
-    /// Valida el resultado de Odd-Even Sort comparándolo elemento a elemento contra
-    /// <see cref="Array.Sort{T}(T[])"/> usado únicamente como referencia externa de verificación.
-    /// </summary>
     public static bool ValidateAgainstReference<T>(
         T[] originalCopy,
         T[] sortedByOddEven,

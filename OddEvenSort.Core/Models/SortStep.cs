@@ -1,8 +1,5 @@
 namespace OddEvenSort.Core.Models;
 
-/// <summary>
-/// Representa un paso elemental de comparación (e intercambio opcional) durante la demostración visual.
-/// </summary>
 public sealed record SortStep(
     int CycleNumber,
     string PhaseName,

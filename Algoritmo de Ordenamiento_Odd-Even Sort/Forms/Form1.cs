@@ -36,7 +36,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort.Forms
             cmbDataType.SelectedIndex = 0;
             cmbDirection.SelectedIndex = 0;
             cmbScenario.SelectedIndex = 0;
-            cmbSpeed.SelectedIndex = 1; // Lento (900 ms)
+            cmbSpeed.SelectedIndex = 1;
             GenerateCurrentDataset();
         }
 
