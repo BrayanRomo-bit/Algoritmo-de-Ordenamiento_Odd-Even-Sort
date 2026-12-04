@@ -21,9 +21,9 @@ La solución (`Algoritmo de Ordenamiento_Odd-Even Sort.slnx`) está organizada b
    - Tabla de correlación entre teoría asintótica ($\Omega(n)$, $\Theta(n^2)$, $O(n^2)$) y métricas empíricas.
 
 3. **`Algoritmo de Ordenamiento_Odd-Even Sort`** (Aplicación de Escritorio Windows Forms, `net10.0-windows`):
-   - Interfaz visual sobria diseñada íntegramente en `Form1.Designer.cs` (compatible con `Form1.cs [Design]`).
+   - Interfaz visual minimalista y limpia diseñada íntegramente en `Form1.Designer.cs` (compatible con `Form1.cs [Design]`).
    - Gráfica de barras en tiempo real con visualización de comparaciones e intercambios entre fases **Impar** y **Par**.
-   - Reproducción lenta paso a paso (`Reproducir`, `Pausar`, `Siguiente`, `Atras`, `Inicio`, `Final` y selector de velocidad de `1500 ms` a `150 ms`) sincronizada con la tabla de traza (hasta 30 elementos).
+   - Reproducción lenta paso a paso (`Reproducir`, `Pausar`, `Siguiente`, `Atras`, `Inicio`, `Final` y selector de velocidad de `1500 ms` a `150 ms`) para conjuntos de hasta 30 elementos.
    - Generación de datos, entrada manual o carga de archivos (`.txt` / `.csv`), comparación Lista Original vs Lista Ordenada y métricas exactas.
 
 4. **`OddEvenSort.Tests`** (Pruebas unitarias xUnit, `net10.0`):
