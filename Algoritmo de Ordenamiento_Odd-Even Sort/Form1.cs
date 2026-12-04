@@ -9,9 +9,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
     {
         private const int MaxPreviewItems = 2000;
 
-        // Paleta sobria y funcional para la grafica (sin colores extravagantes)
+        // Paleta sobria para la grafica
         private static readonly Color ColorBarNormal = Color.FromArgb(148, 163, 184);
-        private static readonly Color ColorBarBorder = Color.FromArgb(100, 116, 139);
         private static readonly Color ColorPhaseOdd = Color.FromArgb(202, 138, 4);
         private static readonly Color ColorPhaseEven = Color.FromArgb(37, 99, 165);
         private static readonly Color ColorSwap = Color.FromArgb(185, 74, 60);
@@ -30,7 +29,6 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
         private int _currentStepIndex = -1;
         private bool _showingPreSwapPreview;
         private bool _hasSortedResults;
-        private bool _suppressGridSelectionEvent;
         private bool _isSorting;
 
         public Form1()
@@ -61,9 +59,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 ResetVisualizationState();
                 txtOriginal.Text = GetManualPlaceholder(GetSelectedDataType());
                 txtSorted.Clear();
-                dgvSteps.Rows.Clear();
                 ResetMetricsDisplay();
-                picVisualizer.Invalidate();
+                UpdateVisualStepDisplay();
             }
         }
 
@@ -81,12 +78,12 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 ResetVisualizationState();
                 txtOriginal.BackColor = Color.White;
                 txtOriginal.Text = GetManualPlaceholder(GetSelectedDataType());
-                lblOriginalCount.Text = "Modo manual: valores separados por coma o salto de linea";
-                lblStatus.Text = "Estado: Edita los datos en 'Lista Original' y presiona Reproducir o Ordenar Todo.";
+                lblOriginalCount.Text = "Lista Original (manual)";
+                lblSortedCount.Text = "Lista Ordenada (0)";
+                lblStatus.Text = "Edita los datos y presiona Reproducir o Ordenar todo.";
                 txtSorted.Clear();
-                dgvSteps.Rows.Clear();
                 ResetMetricsDisplay();
-                picVisualizer.Invalidate();
+                UpdateVisualStepDisplay();
             }
             else
             {
@@ -134,7 +131,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 txtOriginal.Text = content;
                 LoadFromRawText(content, dataType);
                 PrepareInitialVisualPreview(dataType);
-                lblStatus.Text = $"Estado: Archivo cargado ({Path.GetFileName(openFileDialog.FileName)}).";
+                UpdateVisualStepDisplay();
+                lblStatus.Text = $"Archivo cargado: {Path.GetFileName(openFileDialog.FileName)}";
             }
             catch (Exception ex)
             {
@@ -159,13 +157,11 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             ResetVisualizationState();
             txtOriginal.Clear();
             txtSorted.Clear();
-            dgvSteps.Rows.Clear();
-            lblOriginalCount.Text = "Elementos: 0";
-            lblSortedCount.Text = "Elementos: 0";
-            lblStepSummary.Text = "Haz clic en una fila para inspeccionar ese paso en la grafica";
+            lblOriginalCount.Text = "Lista Original (0)";
+            lblSortedCount.Text = "Lista Ordenada (0)";
             ResetMetricsDisplay();
-            lblStatus.Text = "Estado: Campos limpiados.";
-            picVisualizer.Invalidate();
+            lblStatus.Text = "Campos limpiados.";
+            UpdateVisualStepDisplay();
         }
 
         private async void btnPlayPause_Click(object? sender, EventArgs e)
@@ -178,7 +174,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             if (tmrPlayback.Enabled)
             {
                 StopPlayback();
-                lblStatus.Text = "Estado: Reproduccion pausada.";
+                lblStatus.Text = "Reproduccion pausada.";
                 return;
             }
 
@@ -202,7 +198,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
 
             tmrPlayback.Start();
             btnPlayPause.Text = "Pausar";
-            lblStatus.Text = $"Estado: Reproduciendo paso a paso ({tmrPlayback.Interval} ms)...";
+            lblStatus.Text = $"Reproduciendo paso a paso ({tmrPlayback.Interval} ms)...";
         }
 
         private async void btnNextStep_Click(object? sender, EventArgs e)
@@ -291,7 +287,6 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 return;
             }
 
-            // Si estabamos mostrando la comparacion previa al intercambio, ahora completamos el intercambio
             if (_showingPreSwapPreview)
             {
                 _showingPreSwapPreview = false;
@@ -302,10 +297,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             if (_currentStepIndex + 1 < _currentSteps.Count)
             {
                 _currentStepIndex++;
-                SortStep nextStep = _currentSteps[_currentStepIndex];
-                if (nextStep.Swapped)
+                if (_currentSteps[_currentStepIndex].Swapped)
                 {
-                    // Primero mostramos la comparacion previa antes de intercambiar las barras
                     _showingPreSwapPreview = true;
                 }
                 UpdateVisualStepDisplay();
@@ -315,28 +308,11 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 _currentStepIndex = _currentSteps.Count;
                 UpdateVisualStepDisplay();
                 StopPlayback();
-                lblStatus.Text = "Estado: Demostracion paso a paso finalizada.";
+                lblStatus.Text = "Demostracion finalizada.";
             }
             else
             {
                 StopPlayback();
-            }
-        }
-
-        private void dgvSteps_SelectionChanged(object? sender, EventArgs e)
-        {
-            if (_suppressGridSelectionEvent || dgvSteps.SelectedRows.Count == 0)
-            {
-                return;
-            }
-
-            StopPlayback();
-            _showingPreSwapPreview = false;
-            int rowIndex = dgvSteps.SelectedRows[0].Index;
-            if (rowIndex >= 0 && rowIndex < _currentSteps.Count)
-            {
-                _currentStepIndex = rowIndex;
-                UpdateVisualStepDisplay(syncGrid: false);
             }
         }
 
@@ -371,8 +347,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             if (_initialLabels.Length > OddEvenSorter.MaxStepCaptureElements)
             {
                 string summary = _lastMetrics is null
-                    ? $"Conjunto de {_initialLabels.Length:N0} elementos listo.\nLa grafica paso a paso esta disponible hasta {OddEvenSorter.MaxStepCaptureElements} elementos.\nPresiona 'Ordenar Todo' para medir rendimiento y metricas exactas."
-                    : $"Ordenamiento de {_lastMetrics.ElementCount:N0} elementos completado.\nTiempo: {_lastMetrics.ElapsedMilliseconds:F3} ms | Comparaciones: {_lastMetrics.Comparisons:N0} | Intercambios: {_lastMetrics.Swaps:N0}\nPara ver la animacion paso a paso, reduce la cantidad a <= {OddEvenSorter.MaxStepCaptureElements} elementos.";
+                    ? $"Conjunto de {_initialLabels.Length:N0} elementos listo.\nLa grafica paso a paso esta disponible hasta {OddEvenSorter.MaxStepCaptureElements} elementos.\nPresiona 'Ordenar todo' para medir rendimiento y metricas."
+                    : $"Ordenamiento de {_lastMetrics.ElementCount:N0} elementos completado.\nTiempo: {_lastMetrics.ElapsedMilliseconds:F3} ms  |  Comparaciones: {_lastMetrics.Comparisons:N0}  |  Intercambios: {_lastMetrics.Swaps:N0}";
                 DrawCenteredMessage(g, width, height, summary);
                 return;
             }
@@ -391,7 +367,6 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             StopPlayback();
             SupportedDataType dataType = GetSelectedDataType();
             SortDirection direction = GetSelectedDirection();
-            bool captureSteps = chkCaptureSteps.Checked;
 
             try
             {
@@ -401,7 +376,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                     PrepareInitialVisualPreview(dataType);
                 }
 
-                SetBusyState(true, "Estado: Ejecutando Odd-Even Sort...");
+                bool captureSteps = GetBackingLength(dataType) <= OddEvenSorter.MaxStepCaptureElements;
+                SetBusyState(true, "Ejecutando Odd-Even Sort...");
 
                 (SortMetrics Metrics, string[] SortedPreview, bool Validated) result =
                     await Task.Run(() => ExecuteSortForType(dataType, direction, captureSteps));
@@ -418,20 +394,14 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
 
                 DisplaySortedOutput(result.SortedPreview, result.Metrics.ElementCount);
                 DisplayMetrics(result.Metrics, result.Validated);
-                PopulateStepsGrid(result.Metrics.Steps, result.Metrics.ElementCount, captureSteps);
 
                 _showingPreSwapPreview = false;
-                if (result.Metrics.ElementCount <= OddEvenSorter.MaxStepCaptureElements && captureSteps)
-                {
-                    _currentStepIndex = jumpToEnd ? _currentSteps.Count : -1;
-                }
-                else
-                {
-                    _currentStepIndex = -1;
-                }
+                _currentStepIndex = captureSteps
+                    ? (jumpToEnd ? _currentSteps.Count : -1)
+                    : -1;
 
                 UpdateVisualStepDisplay();
-                lblStatus.Text = $"Estado: Completado ({result.Metrics.ElementCount:N0} elementos en {result.Metrics.ElapsedMilliseconds:F3} ms).";
+                lblStatus.Text = $"Completado ({result.Metrics.ElementCount:N0} elementos en {result.Metrics.ElapsedMilliseconds:F3} ms).";
                 return true;
             }
             catch (Exception ex)
@@ -442,7 +412,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                     "Error en los datos de entrada",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
-                lblStatus.Text = "Estado: Error al procesar los datos.";
+                lblStatus.Text = "Error al procesar los datos.";
                 return false;
             }
             finally
@@ -456,10 +426,6 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             SupportedDataType dataType = GetSelectedDataType();
             if (cmbScenario.SelectedIndex == 4 && !_hasSortedResults)
             {
-                if (!chkCaptureSteps.Checked)
-                {
-                    chkCaptureSteps.Checked = true;
-                }
                 return await RunFullSortAsync(jumpToEnd: false);
             }
 
@@ -472,19 +438,15 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             {
                 MessageBox.Show(
                     this,
-                    $"La demostracion grafica paso a paso admite hasta {OddEvenSorter.MaxStepCaptureElements} elementos para mantener legibilidad.\nUsa 'Ordenar Todo' para volúmenes mayores.",
+                    $"La grafica paso a paso admite hasta {OddEvenSorter.MaxStepCaptureElements} elementos.\nUsa 'Ordenar todo' para conjuntos mayores.",
                     "Limite de visualizacion",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
                 return false;
             }
 
-            if (!_hasSortedResults || (_currentSteps.Count == 0 && _initialLabels.Length > 1 && chkCaptureSteps.Checked))
+            if (!_hasSortedResults || (_currentSteps.Count == 0 && _initialLabels.Length > 1))
             {
-                if (!chkCaptureSteps.Checked)
-                {
-                    chkCaptureSteps.Checked = true;
-                }
                 return await RunFullSortAsync(jumpToEnd: false);
             }
 
@@ -506,8 +468,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             ClearBackingArrays();
             ResetVisualizationState();
             txtSorted.Clear();
-            dgvSteps.Rows.Clear();
-            lblSortedCount.Text = "Elementos: 0";
+            lblSortedCount.Text = "Lista Ordenada (0)";
             ResetMetricsDisplay();
 
             switch (dataType)
@@ -536,7 +497,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
 
             PrepareInitialVisualPreview(dataType);
             UpdateVisualStepDisplay();
-            lblStatus.Text = $"Estado: Generados {count:N0} elementos ({cmbDataType.Text}, {cmbScenario.Text}).";
+            lblStatus.Text = $"Generados {count:N0} elementos ({cmbDataType.Text}, {cmbScenario.Text}).";
         }
 
         private void PrepareInitialVisualPreview(SupportedDataType dataType)
@@ -633,93 +594,57 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             return (metrics, preview, validated);
         }
 
-        private void UpdateVisualStepDisplay(bool syncGrid = true)
+        private void UpdateVisualStepDisplay()
         {
             int totalSteps = _currentSteps.Count;
 
             if (_initialLabels.Length > OddEvenSorter.MaxStepCaptureElements)
             {
-                lblCurrentPhase.Text = "Modo rapido de rendimiento (N > 30)";
-                lblCurrentAction.Text = _lastMetrics is null
-                    ? "Presiona 'Ordenar Todo' para ejecutar la medicion sobre este conjunto."
+                lblStepExplanation.Text = _lastMetrics is null
+                    ? $"Modo rapido (N = {_initialLabels.Length:N0}). Presiona 'Ordenar todo' para medir metricas."
                     : $"Completado en {_lastMetrics.ElapsedMilliseconds:F3} ms ({_lastMetrics.Comparisons:N0} comparaciones, {_lastMetrics.Swaps:N0} intercambios).";
-                lblStepProgress.Text = "N > 30";
+                lblStepProgress.Text = $"N = {_initialLabels.Length:N0}";
                 picVisualizer.Invalidate();
                 return;
             }
 
             if (_currentStepIndex < 0 || totalSteps == 0)
             {
-                lblCurrentPhase.Text = _hasSortedResults && totalSteps == 0
-                    ? "Arreglo ya ordenado (0 pasos)"
-                    : "Estado inicial (sin ordenar)";
-                lblCurrentAction.Text = "Presiona 'Reproducir' o 'Siguiente' para observar las fases Impar y Par paso a paso.";
+                lblStepExplanation.Text = _hasSortedResults && totalSteps == 0
+                    ? "Arreglo ya ordenado (0 pasos)."
+                    : "Estado inicial. Presiona 'Reproducir' o 'Siguiente' para ver las fases Impar y Par.";
                 lblStepProgress.Text = totalSteps > 0 ? $"Paso 0 / {totalSteps}" : "Paso 0 / 0";
-
-                if (syncGrid && dgvSteps.Rows.Count > 0)
-                {
-                    _suppressGridSelectionEvent = true;
-                    dgvSteps.ClearSelection();
-                    _suppressGridSelectionEvent = false;
-                }
             }
             else if (_currentStepIndex >= totalSteps)
             {
                 SortStep last = _currentSteps[^1];
-                lblCurrentPhase.Text = "Ordenamiento completado";
-                lblCurrentAction.Text = $"Finalizado en {_lastMetrics?.FullCycles ?? last.CycleNumber} ciclos | Comparaciones: {last.CumulativeComparisons:N0} | Intercambios: {last.CumulativeSwaps:N0}";
+                lblStepExplanation.Text = $"Ordenamiento completado en {_lastMetrics?.FullCycles ?? last.CycleNumber} ciclos ({last.CumulativeComparisons:N0} comparaciones, {last.CumulativeSwaps:N0} intercambios).";
                 lblStepProgress.Text = $"Paso {totalSteps} / {totalSteps}";
-
-                if (syncGrid && dgvSteps.Rows.Count > 0)
-                {
-                    SelectGridRow(totalSteps - 1);
-                }
             }
             else
             {
                 SortStep step = _currentSteps[_currentStepIndex];
                 if (_showingPreSwapPreview)
                 {
-                    lblCurrentPhase.Text = $"Ciclo {step.CycleNumber} | Fase {step.PhaseName} | Comparando par [{step.IndexA}, {step.IndexB}]";
-                    lblCurrentAction.Text = $"Valores: {step.ValueA} vs {step.ValueB} -> Fuera de orden, se preparan para intercambiar.";
+                    lblStepExplanation.Text = $"Ciclo {step.CycleNumber}  |  Fase {step.PhaseName}  |  Comparando [{step.IndexA}] y [{step.IndexB}]: {step.ValueA} vs {step.ValueB} -> requieren intercambio";
                 }
                 else
                 {
                     string actionText = step.Swapped
-                        ? $"Intercambio realizado: {step.ValueA} <-> {step.ValueB}"
-                        : $"Sin intercambio: {step.ValueA} y {step.ValueB} ya estan en orden";
-                    lblCurrentPhase.Text = $"Ciclo {step.CycleNumber} | Fase {step.PhaseName} | Par [{step.IndexA}, {step.IndexB}]";
-                    lblCurrentAction.Text = $"{actionText}  |  Comp: {step.CumulativeComparisons}  |  Intercambios: {step.CumulativeSwaps}";
+                        ? $"{step.ValueA} <-> {step.ValueB} (Intercambio)"
+                        : $"{step.ValueA} vs {step.ValueB} (Sin cambio)";
+                    lblStepExplanation.Text = $"Ciclo {step.CycleNumber}  |  Fase {step.PhaseName}  |  Par [{step.IndexA}, {step.IndexB}]: {actionText}";
                 }
 
                 lblStepProgress.Text = $"Paso {_currentStepIndex + 1} / {totalSteps}";
-
-                if (syncGrid)
-                {
-                    SelectGridRow(_currentStepIndex);
-                }
             }
 
             picVisualizer.Invalidate();
         }
 
-        private void SelectGridRow(int rowIndex)
-        {
-            if (rowIndex < 0 || rowIndex >= dgvSteps.Rows.Count)
-            {
-                return;
-            }
-
-            _suppressGridSelectionEvent = true;
-            dgvSteps.ClearSelection();
-            dgvSteps.Rows[rowIndex].Selected = true;
-            dgvSteps.FirstDisplayedScrollingRowIndex = Math.Max(0, rowIndex - 2);
-            _suppressGridSelectionEvent = false;
-        }
-
         private void DrawLegend(Graphics g, int width)
         {
-            (string Label, Color BoxColor)[] items =
+            (string Label, Color SwatchColor)[] items =
             [
                 ("Normal", ColorBarNormal),
                 ("Fase Impar", ColorPhaseOdd),
@@ -729,23 +654,21 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             ];
 
             using var font = new Font("Segoe UI", 8F);
-            using var textBrush = new SolidBrush(Color.FromArgb(60, 64, 67));
-            using var borderPen = new Pen(Color.FromArgb(120, 120, 120));
+            using var textBrush = new SolidBrush(Color.FromArgb(100, 116, 139));
 
-            int x = 14;
-            int y = 10;
+            int x = 12;
+            int y = 6;
 
-            foreach (var (label, boxColor) in items)
+            foreach (var (label, swatchColor) in items)
             {
-                using var boxBrush = new SolidBrush(boxColor);
-                g.FillRectangle(boxBrush, x, y + 2, 11, 11);
-                g.DrawRectangle(borderPen, x, y + 2, 11, 11);
-                x += 16;
+                using var swatchBrush = new SolidBrush(swatchColor);
+                g.FillRectangle(swatchBrush, x, y + 3, 10, 10);
+                x += 15;
 
                 SizeF textSize = g.MeasureString(label, font);
                 g.DrawString(label, font, textBrush, x, y);
-                x += (int)Math.Ceiling(textSize.Width) + 14;
-                if (x > width - 80)
+                x += (int)Math.Ceiling(textSize.Width) + 16;
+                if (x > width - 60)
                 {
                     break;
                 }
@@ -782,7 +705,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                     labels = step.ElementsBefore;
                     heights = step.NormalizedBefore;
                     activeColor = step.PhaseName == "Impar" ? ColorPhaseOdd : ColorPhaseEven;
-                    bracketText = $"{step.PhaseName}: comparar [{step.IndexA}] y [{step.IndexB}]";
+                    bracketText = $"{step.PhaseName}: {step.ValueA} vs {step.ValueB}";
                 }
                 else
                 {
@@ -792,8 +715,8 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                         ? ColorSwap
                         : (step.PhaseName == "Impar" ? ColorPhaseOdd : ColorPhaseEven);
                     bracketText = step.Swapped
-                        ? $"Intercambio [{step.IndexA}] <-> [{step.IndexB}]"
-                        : $"{step.PhaseName}: sin cambio [{step.IndexA}, {step.IndexB}]";
+                        ? $"Intercambio"
+                        : $"{step.PhaseName}";
                 }
 
                 activeA = step.IndexA;
@@ -806,27 +729,27 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 return;
             }
 
-            int leftMargin = 18;
-            int rightMargin = 18;
-            int topMargin = 62;
-            int bottomMargin = 34;
+            int leftMargin = 14;
+            int rightMargin = 14;
+            int topMargin = 54;
+            int bottomMargin = 32;
 
             int plotWidth = Math.Max(40, width - leftMargin - rightMargin);
             int plotHeight = Math.Max(40, height - topMargin - bottomMargin);
             int baselineY = topMargin + plotHeight;
 
             float slotWidth = plotWidth / (float)n;
-            float barWidth = Math.Max(8f, slotWidth * 0.68f);
+            float barWidth = Math.Max(8f, slotWidth * 0.64f);
             float gap = slotWidth - barWidth;
 
-            using var axisPen = new Pen(Color.FromArgb(205, 210, 218), 1f);
+            using var axisPen = new Pen(Color.FromArgb(226, 232, 240), 1f);
             g.DrawLine(axisPen, leftMargin, baselineY, leftMargin + plotWidth, baselineY);
 
             using var indexFont = new Font("Segoe UI", n > 20 ? 7F : 8F);
-            using var valueFont = new Font("Consolas", n > 20 ? 7F : (n > 14 ? 8F : 9F), FontStyle.Bold);
+            using var valueFont = new Font("Consolas", n > 20 ? 7.5F : (n > 14 ? 8.5F : 9.5F), FontStyle.Bold);
             using var badgeFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            using var textBrush = new SolidBrush(Color.FromArgb(32, 33, 36));
-            using var mutedBrush = new SolidBrush(Color.FromArgb(100, 105, 112));
+            using var textBrush = new SolidBrush(Color.FromArgb(30, 41, 59));
+            using var mutedBrush = new SolidBrush(Color.FromArgb(148, 163, 184));
             using var sfCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
 
             float centerA = 0;
@@ -844,13 +767,10 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 Color fillColor = isFinished
                     ? ColorSorted
                     : (isActive ? activeColor : ColorBarNormal);
-                Color borderColor = isActive ? Color.FromArgb(30, 30, 30) : ColorBarBorder;
 
                 using (var fillBrush = new SolidBrush(fillColor))
-                using (var borderPen = new Pen(borderColor, isActive ? 2f : 1f))
                 {
                     g.FillRectangle(fillBrush, x, y, barWidth, barH);
-                    g.DrawRectangle(borderPen, x, y, barWidth, barH);
                 }
 
                 if (i == activeA)
@@ -864,46 +784,39 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                     topBarB = y;
                 }
 
-                // Etiqueta de valor arriba de la barra
                 string displayVal = labels[i].Length > 9 && n > 10
                     ? labels[i][..8] + "."
                     : labels[i];
                 var valRect = new RectangleF(x - 6, y - 20, barWidth + 12, 18);
                 g.DrawString(displayVal, valueFont, textBrush, valRect, sfCenter);
 
-                // Indice debajo de la barra
                 var idxRect = new RectangleF(x - 4, baselineY + 4, barWidth + 8, 18);
                 g.DrawString($"[{i}]", indexFont, isActive ? textBrush : mutedBrush, idxRect, sfCenter);
             }
 
-            // Conector visual del par comparado (Fase Impar o Par)
             if (activeA >= 0 && activeB >= 0)
             {
-                float bracketY = Math.Max(34f, Math.Min(topBarA, topBarB) - 28f);
-                using var bracketPen = new Pen(activeColor, 1.8f);
-                g.DrawLine(bracketPen, centerA, Math.Min(topBarA - 20f, bracketY + 12f), centerA, bracketY);
+                float bracketY = Math.Max(32f, Math.Min(topBarA, topBarB) - 26f);
+                using var bracketPen = new Pen(activeColor, 1.5f);
+                g.DrawLine(bracketPen, centerA, Math.Min(topBarA - 20f, bracketY + 10f), centerA, bracketY);
                 g.DrawLine(bracketPen, centerA, bracketY, centerB, bracketY);
-                g.DrawLine(bracketPen, centerB, bracketY, centerB, Math.Min(topBarB - 20f, bracketY + 12f));
+                g.DrawLine(bracketPen, centerB, bracketY, centerB, Math.Min(topBarB - 20f, bracketY + 10f));
 
                 float midX = (centerA + centerB) / 2f;
                 SizeF msgSize = g.MeasureString(bracketText, badgeFont);
-                float boxW = msgSize.Width + 12f;
-                float boxX = Math.Clamp(midX - boxW / 2f, leftMargin, width - rightMargin - boxW);
-                float boxY = Math.Max(26f, bracketY - 21f);
+                float labelW = msgSize.Width + 8f;
+                float labelX = Math.Clamp(midX - labelW / 2f, leftMargin, width - rightMargin - labelW);
+                float labelY = Math.Max(22f, bracketY - 19f);
 
-                var badgeRect = new RectangleF(boxX, boxY, boxW, 18f);
-                using var bgBrush = new SolidBrush(Color.White);
                 using var badgeBrush = new SolidBrush(activeColor);
-                g.FillRectangle(bgBrush, badgeRect);
-                g.DrawRectangle(bracketPen, badgeRect.X, badgeRect.Y, badgeRect.Width, badgeRect.Height);
-                g.DrawString(bracketText, badgeFont, badgeBrush, badgeRect, sfCenter);
+                g.DrawString(bracketText, badgeFont, badgeBrush, new RectangleF(labelX, labelY, labelW, 18f), sfCenter);
             }
         }
 
         private static void DrawCenteredMessage(Graphics g, int width, int height, string text)
         {
             using var font = new Font("Segoe UI", 9.5F);
-            using var brush = new SolidBrush(Color.FromArgb(90, 95, 102));
+            using var brush = new SolidBrush(Color.FromArgb(100, 116, 139));
             using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             g.DrawString(text, font, brush, new RectangleF(24, 24, width - 48, height - 48), sf);
         }
@@ -912,14 +825,14 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
         {
             if (cmbScenario.SelectedIndex == 4 && totalCount <= MaxPreviewItems)
             {
-                lblOriginalCount.Text = $"Elementos: {totalCount:N0}";
+                lblOriginalCount.Text = $"Lista Original ({totalCount:N0})";
                 return;
             }
 
             txtOriginal.Text = FormatPreviewLines(items, totalCount);
             lblOriginalCount.Text = totalCount > MaxPreviewItems
-                ? $"Elementos: {totalCount:N0} (vista previa de {MaxPreviewItems:N0})"
-                : $"Elementos: {totalCount:N0}";
+                ? $"Lista Original ({totalCount:N0}, vista {MaxPreviewItems:N0})"
+                : $"Lista Original ({totalCount:N0})";
         }
 
         private void DisplaySortedOutput(string[] previewItems, int totalCount)
@@ -928,12 +841,12 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             if (totalCount > MaxPreviewItems)
             {
                 txtSorted.AppendText(
-                    $"{Environment.NewLine}... ({totalCount - MaxPreviewItems:N0} elementos mas ordenados)");
+                    $"{Environment.NewLine}... ({totalCount - MaxPreviewItems:N0} elementos mas)");
             }
 
             lblSortedCount.Text = totalCount > MaxPreviewItems
-                ? $"Elementos: {totalCount:N0} (vista previa de {MaxPreviewItems:N0})"
-                : $"Elementos: {totalCount:N0}";
+                ? $"Lista Ordenada ({totalCount:N0}, vista {MaxPreviewItems:N0})"
+                : $"Lista Ordenada ({totalCount:N0})";
         }
 
         private void DisplayMetrics(SortMetrics metrics, bool validated)
@@ -949,57 +862,6 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
                 : Color.FromArgb(175, 52, 42);
         }
 
-        private void PopulateStepsGrid(IReadOnlyList<SortStep> steps, int elementCount, bool captureRequested)
-        {
-            _suppressGridSelectionEvent = true;
-            dgvSteps.Rows.Clear();
-
-            if (!captureRequested)
-            {
-                lblStepSummary.Text = "Traza desactivada por el usuario.";
-                _suppressGridSelectionEvent = false;
-                return;
-            }
-
-            if (elementCount > OddEvenSorter.MaxStepCaptureElements)
-            {
-                lblStepSummary.Text = $"Traza omitida: N={elementCount:N0} supera {OddEvenSorter.MaxStepCaptureElements} elementos.";
-                _suppressGridSelectionEvent = false;
-                return;
-            }
-
-            if (steps.Count == 0)
-            {
-                lblStepSummary.Text = "Sin comparaciones (menos de 2 elementos).";
-                _suppressGridSelectionEvent = false;
-                return;
-            }
-
-            lblStepSummary.Text = $"Mostrando {steps.Count:N0} pasos. Haz clic en una fila para ver la grafica.";
-
-            foreach (SortStep step in steps)
-            {
-                string action = step.Swapped
-                    ? $"Intercambio ({step.ValueA} <-> {step.ValueB})"
-                    : $"Sin cambio ({step.ValueA}, {step.ValueB})";
-
-                int rowIdx = dgvSteps.Rows.Add(
-                    step.CycleNumber,
-                    step.PhaseName,
-                    $"[{step.IndexA}, {step.IndexB}]",
-                    action,
-                    step.ArraySnapshot);
-
-                if (step.Swapped)
-                {
-                    dgvSteps.Rows[rowIdx].DefaultCellStyle.BackColor = Color.FromArgb(250, 245, 244);
-                }
-            }
-
-            dgvSteps.ClearSelection();
-            _suppressGridSelectionEvent = false;
-        }
-
         private void ResetMetricsDisplay()
         {
             lblTimeMsValue.Text = "0.000 ms";
@@ -1008,7 +870,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             lblSwapsValue.Text = "0";
             lblPassesValue.Text = "0 / 0";
             lblValidationValue.Text = "Pendiente";
-            lblValidationValue.ForeColor = Color.FromArgb(75, 85, 99);
+            lblValidationValue.ForeColor = Color.FromArgb(100, 116, 139);
         }
 
         private void ResetVisualizationState()
@@ -1118,7 +980,7 @@ namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
             if (totalCount > MaxPreviewItems)
             {
                 sb.AppendLine();
-                sb.Append($"... ({totalCount - MaxPreviewItems:N0} elementos adicionales en memoria)");
+                sb.Append($"... ({totalCount - MaxPreviewItems:N0} adicionales)");
             }
 
             return sb.ToString();
