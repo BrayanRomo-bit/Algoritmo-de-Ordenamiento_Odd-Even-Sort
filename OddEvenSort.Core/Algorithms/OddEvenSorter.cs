@@ -4,17 +4,13 @@ using OddEvenSort.Core.Models;
 
 namespace OddEvenSort.Core.Algorithms;
 
-/// <summary>
-/// Implementación propia desde cero del algoritmo Odd-Even Sort (Brick Sort / Par-Impar)
-/// con soporte genérico, direccionalidad e instrumentación exacta de métricas.
-/// </summary>
 public static class OddEvenSorter
 {
     public const int MaxStepCaptureElements = 30;
 
-    /// <summary>
-    /// Ordena un arreglo genérico cuyo tipo implementa <see cref="IComparable{T}"/>.
-    /// </summary>
+
+
+
     public static SortMetrics Sort<T>(
         T[] array,
         SortDirection direction = SortDirection.Ascending,
@@ -33,6 +29,14 @@ public static class OddEvenSorter
             direction,
             captureSteps);
     }
+
+
+
+
+
+
+
+
 
     private static SortMetrics SortComparableFast<T>(T[] array, SortDirection direction)
         where T : IComparable<T>
@@ -55,7 +59,6 @@ public static class OddEvenSorter
                 isSorted = true;
                 cycles++;
 
-                // Fase Impar: pares (1,2), (3,4), ...
                 passes++;
                 for (int i = 1; i <= n - 2; i += 2)
                 {
@@ -69,7 +72,6 @@ public static class OddEvenSorter
                     }
                 }
 
-                // Fase Par: pares (0,1), (2,3), ...
                 passes++;
                 for (int i = 0; i <= n - 2; i += 2)
                 {
@@ -101,9 +103,6 @@ public static class OddEvenSorter
         };
     }
 
-    /// <summary>
-    /// Ordena un arreglo genérico usando un delegado <see cref="Comparison{T}"/>.
-    /// </summary>
     public static SortMetrics Sort<T>(
         T[] array,
         Comparison<T> comparison,
@@ -116,9 +115,6 @@ public static class OddEvenSorter
         return SortCore(array, comparison, direction, captureSteps);
     }
 
-    /// <summary>
-    /// Ordena un arreglo genérico usando un comparador <see cref="IComparer{T}"/>.
-    /// </summary>
     public static SortMetrics Sort<T>(
         T[] array,
         IComparer<T> comparer,
@@ -131,9 +127,6 @@ public static class OddEvenSorter
         return SortCore(array, comparer.Compare, direction, captureSteps);
     }
 
-    /// <summary>
-    /// Ordena una colección <see cref="IList{T}"/> in-place usando Odd-Even Sort.
-    /// </summary>
     public static SortMetrics Sort<T>(
         IList<T> list,
         SortDirection direction = SortDirection.Ascending) where T : IComparable<T>
@@ -243,7 +236,6 @@ public static class OddEvenSorter
                 isSorted = true;
                 cycles++;
 
-                // Fase Impar: compara índices (1,2), (3,4), (5,6)...
                 passes++;
                 if (ExecutePhasePass(
                     array, comparison, direction, startIndex: 1, phaseName: "Impar",
