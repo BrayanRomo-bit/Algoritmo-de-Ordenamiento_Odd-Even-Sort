@@ -2,32 +2,30 @@
 
 Proyecto Final — **Estructura de Datos** | **Ing. en Informática** | **TecNM Campus Monclova**
 
-## Estructura de la Solución
+## Organización de la Solución por Carpetas y Clases
 
-La solución (`Algoritmo de Ordenamiento_Odd-Even Sort.slnx`) está organizada bajo **.NET 10** en cuatro proyectos:
+La solución (`Algoritmo de Ordenamiento_Odd-Even Sort.slnx`) está organizada bajo **.NET 10** en cuatro proyectos y carpetas temáticas:
 
 1. **`OddEvenSort.Core`** (Biblioteca de clases compartida, `net10.0`):
-   - `OddEvenSorter`: Implementación propia desde cero del algoritmo **Odd-Even Sort (Brick Sort / Par-Impar)** sin uso de `Array.Sort`, `List<T>.Sort` ni LINQ `OrderBy` para el ordenamiento principal.
-   - Soporte genérico mediante `where T : IComparable<T>`, `Comparison<T>` e `IComparer<T>` compatible con `int`, `double`, `decimal`, `char` y `string`.
-   - Direccionalidad `SortDirection.Ascending` y `SortDirection.Descending`.
-   - Instrumentación exacta con `System.Diagnostics.Stopwatch` (`ElapsedMilliseconds`, `ElapsedTicks`), contadores de comparaciones, intercambios, pasadas y ciclos completos.
-   - `DatasetGenerator` y `DatasetParser` para generación y carga de conjuntos de datos.
-   - `ValidateAgainstReference`: validación externa comparando contra `Array.Sort` exclusivamente como referencia de verificación.
+   - `Algorithms/OddEvenSorter.cs`: Implementación propia desde cero de **Odd-Even Sort** (`where T : IComparable<T>`, `Comparison<T>`, `IComparer<T>`, `IList<T>`), direccionalidad Ascendente/Descendente, instrumentación con `Stopwatch` y validación contra `Array.Sort` como referencia.
+   - `Models/`: `SortDirection.cs`, `DataScenario.cs`, `SupportedDataType.cs`, `SortStep.cs` y `SortMetrics.cs`.
+   - `Data/`: `DatasetGenerator.cs` y `DatasetParser.cs`.
 
 2. **`OddEvenSort.ConsoleBenchmark`** (Aplicación de Consola, `net10.0`):
-   - Ejecución rápida de pruebas de estrés con volúmenes grandes (`100`, `1,000`, `10,000`, `50,000`, y opción extendida de `100,000` elementos).
-   - Escenarios: `Ordenado`, `Casi Ordenado`, `Aleatorio` e `Invertido`.
-   - Benchmark multi-tipo (`int`, `double`, `decimal`, `char`, `string`) en Ascendente y Descendente.
-   - Tabla de correlación entre teoría asintótica ($\Omega(n)$, $\Theta(n^2)$, $O(n^2)$) y métricas empíricas.
+   - `Benchmarks/`: `BenchmarkRow.cs` y `BenchmarkRunner.cs` (pruebas de `100` a `100,000` elementos en escenarios `Ordenado`, `Casi Ordenado`, `Aleatorio`, `Invertido`, benchmark multi-tipo y correlación Big O).
+   - `UI/`: `ConsoleMenu.cs`.
+   - `Program.cs`: Punto de entrada y modos automáticos (`--auto`, `--full`, `--quick`).
 
 3. **`Algoritmo de Ordenamiento_Odd-Even Sort`** (Aplicación de Escritorio Windows Forms, `net10.0-windows`):
-   - Interfaz visual minimalista y limpia diseñada íntegramente en `Form1.Designer.cs` (compatible con `Form1.cs [Design]`).
-   - Gráfica de barras en tiempo real con visualización de comparaciones e intercambios entre fases **Impar** y **Par**.
-   - Reproducción lenta paso a paso (`Reproducir`, `Pausar`, `Siguiente`, `Atras`, `Inicio`, `Final` y selector de velocidad de `1500 ms` a `150 ms`) para conjuntos de hasta 30 elementos.
-   - Generación de datos, entrada manual o carga de archivos (`.txt` / `.csv`), comparación Lista Original vs Lista Ordenada y métricas exactas.
+   - `Forms/`: `Form1.cs`, `Form1.Designer.cs` (diseño limpio desde `Form1.cs [Design]`) y `Form1.resx`.
+   - `Rendering/`: `SortChartRenderer.cs` (gráfica de barras con fases Impar/Par e intercambios en reproducción lenta).
+   - `Program.cs`: Punto de entrada WinForms.
 
 4. **`OddEvenSort.Tests`** (Pruebas unitarias xUnit, `net10.0`):
-   - 17 pruebas que validan exactitud multi-tipo, direccionalidad, estabilidad, casos límite, mejor/peor caso teórico, instantáneas visuales y análisis de entradas.
+   - `Algorithms/OddEvenSorterTests.cs` y `Data/DatasetParserTests.cs` (17 pruebas unitarias).
+
+5. **`Samples/`**:
+   - `datos_ejemplo_enteros.txt` y `datos_ejemplo_palabras.txt` para carga rápida en Windows Forms.
 
 ## Ejecución Rápida
 
