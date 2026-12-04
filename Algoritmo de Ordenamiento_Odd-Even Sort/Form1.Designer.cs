@@ -1,4 +1,4 @@
-﻿namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
+namespace Algoritmo_de_Ordenamiento_Odd_Even_Sort
 {
     partial class Form1
     {
@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
             lblSubtitle = new Label();
             lblTitle = new Label();
@@ -46,12 +49,48 @@
             lblDirection = new Label();
             cmbDataType = new ComboBox();
             lblDataType = new Label();
+            grpMetrics = new GroupBox();
+            tlpMetrics = new TableLayoutPanel();
+            pnlMetricTime = new Panel();
+            lblTimeMsValue = new Label();
+            lblTimeMsTitle = new Label();
+            pnlMetricTicks = new Panel();
+            lblTicksValue = new Label();
+            lblTicksTitle = new Label();
+            pnlMetricComparisons = new Panel();
+            lblComparisonsValue = new Label();
+            lblComparisonsTitle = new Label();
+            pnlMetricSwaps = new Panel();
+            lblSwapsValue = new Label();
+            lblSwapsTitle = new Label();
+            pnlMetricPasses = new Panel();
+            lblPassesValue = new Label();
+            lblPassesTitle = new Label();
+            pnlMetricValidation = new Panel();
+            lblValidationValue = new Label();
+            lblValidationTitle = new Label();
+            tlpMain = new TableLayoutPanel();
+            tlpLists = new TableLayoutPanel();
             grpOriginal = new GroupBox();
             txtOriginal = new TextBox();
             lblOriginalCount = new Label();
             grpSorted = new GroupBox();
             txtSorted = new TextBox();
             lblSortedCount = new Label();
+            grpVisualizer = new GroupBox();
+            picVisualizer = new PictureBox();
+            pnlStepInfo = new Panel();
+            lblCurrentAction = new Label();
+            lblCurrentPhase = new Label();
+            pnlPlayback = new Panel();
+            lblStepProgress = new Label();
+            cmbSpeed = new ComboBox();
+            lblSpeed = new Label();
+            btnEndSteps = new Button();
+            btnNextStep = new Button();
+            btnPlayPause = new Button();
+            btnPrevStep = new Button();
+            btnResetSteps = new Button();
             grpSteps = new GroupBox();
             dgvSteps = new DataGridView();
             colCycle = new DataGridViewTextBoxColumn();
@@ -60,84 +99,69 @@
             colAction = new DataGridViewTextBoxColumn();
             colState = new DataGridViewTextBoxColumn();
             lblStepSummary = new Label();
-            grpMetrics = new GroupBox();
-            pnlMetricValidation = new Panel();
-            lblValidationValue = new Label();
-            lblValidationTitle = new Label();
-            pnlMetricPasses = new Panel();
-            lblPassesValue = new Label();
-            lblPassesTitle = new Label();
-            pnlMetricSwaps = new Panel();
-            lblSwapsValue = new Label();
-            lblSwapsTitle = new Label();
-            pnlMetricComparisons = new Panel();
-            lblComparisonsValue = new Label();
-            lblComparisonsTitle = new Label();
-            pnlMetricTicks = new Panel();
-            lblTicksValue = new Label();
-            lblTicksTitle = new Label();
-            pnlMetricTime = new Panel();
-            lblTimeMsValue = new Label();
-            lblTimeMsTitle = new Label();
             openFileDialog = new OpenFileDialog();
-
+            tmrPlayback = new System.Windows.Forms.Timer(components);
             pnlHeader.SuspendLayout();
             grpConfig.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numCount).BeginInit();
+            grpMetrics.SuspendLayout();
+            tlpMetrics.SuspendLayout();
+            pnlMetricTime.SuspendLayout();
+            pnlMetricTicks.SuspendLayout();
+            pnlMetricComparisons.SuspendLayout();
+            pnlMetricSwaps.SuspendLayout();
+            pnlMetricPasses.SuspendLayout();
+            pnlMetricValidation.SuspendLayout();
+            tlpMain.SuspendLayout();
+            tlpLists.SuspendLayout();
             grpOriginal.SuspendLayout();
             grpSorted.SuspendLayout();
+            grpVisualizer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picVisualizer).BeginInit();
+            pnlStepInfo.SuspendLayout();
+            pnlPlayback.SuspendLayout();
             grpSteps.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSteps).BeginInit();
-            grpMetrics.SuspendLayout();
-            pnlMetricValidation.SuspendLayout();
-            pnlMetricPasses.SuspendLayout();
-            pnlMetricSwaps.SuspendLayout();
-            pnlMetricComparisons.SuspendLayout();
-            pnlMetricTicks.SuspendLayout();
-            pnlMetricTime.SuspendLayout();
             SuspendLayout();
-
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.FromArgb(24, 39, 71);
+            pnlHeader.BackColor = Color.White;
+            pnlHeader.BorderStyle = BorderStyle.FixedSingle;
             pnlHeader.Controls.Add(lblSubtitle);
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1200, 68);
+            pnlHeader.Padding = new Padding(14, 6, 14, 6);
+            pnlHeader.Size = new Size(1260, 52);
             pnlHeader.TabIndex = 0;
-
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.White;
-            lblTitle.Location = new Point(18, 9);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(620, 26);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "Analizador Interactivo: Odd-Even Sort (Brick Sort / Par-Impar)";
-
             // 
             // lblSubtitle
             // 
             lblSubtitle.AutoSize = true;
-            lblSubtitle.Font = new Font("Segoe UI", 9.25F);
-            lblSubtitle.ForeColor = Color.FromArgb(196, 211, 237);
-            lblSubtitle.Location = new Point(20, 40);
+            lblSubtitle.Font = new Font("Segoe UI", 8.5F);
+            lblSubtitle.ForeColor = Color.FromArgb(95, 99, 104);
+            lblSubtitle.Location = new Point(16, 29);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(575, 17);
+            lblSubtitle.Size = new Size(446, 15);
             lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "TecNM Campus Monclova  |  Ing. en Informática  |  Estructura de Datos  |  C# .NET 10";
-
+            lblSubtitle.Text = "Implementacion generica en C# (.NET 10) | Grafica paso a paso y analisis de metricas";
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(32, 33, 36);
+            lblTitle.Location = new Point(15, 6);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(321, 23);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Odd-Even Sort (Brick Sort / Par-Impar)";
             // 
             // grpConfig
             // 
-            grpConfig.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            grpConfig.BackColor = Color.White;
+            grpConfig.BackColor = Color.FromArgb(246, 247, 249);
             grpConfig.Controls.Add(lblStatus);
             grpConfig.Controls.Add(btnClear);
             grpConfig.Controls.Add(btnSort);
@@ -152,367 +176,772 @@
             grpConfig.Controls.Add(lblDirection);
             grpConfig.Controls.Add(cmbDataType);
             grpConfig.Controls.Add(lblDataType);
-            grpConfig.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            grpConfig.ForeColor = Color.FromArgb(30, 41, 59);
-            grpConfig.Location = new Point(16, 80);
+            grpConfig.Dock = DockStyle.Top;
+            grpConfig.Location = new Point(0, 52);
             grpConfig.Name = "grpConfig";
-            grpConfig.Size = new Size(1168, 124);
+            grpConfig.Padding = new Padding(10);
+            grpConfig.Size = new Size(1260, 96);
             grpConfig.TabIndex = 1;
             grpConfig.TabStop = false;
-            grpConfig.Text = "Configuración del Conjunto de Datos y Ejecución";
-
+            grpConfig.Text = "Configuracion de Datos y Ejecucion";
             // 
-            // lblDataType
+            // lblStatus
             // 
-            lblDataType.AutoSize = true;
-            lblDataType.Font = new Font("Segoe UI", 9.25F);
-            lblDataType.Location = new Point(16, 32);
-            lblDataType.Name = "lblDataType";
-            lblDataType.Size = new Size(84, 17);
-            lblDataType.TabIndex = 0;
-            lblDataType.Text = "Tipo de dato:";
-
+            lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblStatus.Font = new Font("Segoe UI", 9F);
+            lblStatus.ForeColor = Color.FromArgb(75, 85, 99);
+            lblStatus.Location = new Point(470, 61);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(774, 23);
+            lblStatus.TabIndex = 13;
+            lblStatus.Text = "Estado: Listo.";
+            lblStatus.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // cmbDataType
+            // btnClear
             // 
-            cmbDataType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbDataType.Font = new Font("Segoe UI", 9.25F);
-            cmbDataType.FormattingEnabled = true;
-            cmbDataType.Items.AddRange(new object[]
-            {
-                "Enteros (int)",
-                "Decimales (double)",
-                "Decimales (decimal)",
-                "Caracteres (char)",
-                "Cadenas (string)"
-            });
-            cmbDataType.Location = new Point(106, 28);
-            cmbDataType.Name = "cmbDataType";
-            cmbDataType.Size = new Size(154, 25);
-            cmbDataType.TabIndex = 1;
-            cmbDataType.SelectedIndexChanged += cmbDataType_SelectedIndexChanged;
-
+            btnClear.BackColor = Color.White;
+            btnClear.FlatStyle = FlatStyle.Standard;
+            btnClear.Location = new Point(368, 57);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(90, 29);
+            btnClear.TabIndex = 12;
+            btnClear.Text = "Limpiar";
+            btnClear.UseVisualStyleBackColor = false;
+            btnClear.Click += btnClear_Click;
             // 
-            // lblDirection
+            // btnSort
             // 
-            lblDirection.AutoSize = true;
-            lblDirection.Font = new Font("Segoe UI", 9.25F);
-            lblDirection.Location = new Point(276, 32);
-            lblDirection.Name = "lblDirection";
-            lblDirection.Size = new Size(66, 17);
-            lblDirection.TabIndex = 2;
-            lblDirection.Text = "Dirección:";
-
+            btnSort.BackColor = Color.FromArgb(55, 65, 81);
+            btnSort.FlatAppearance.BorderColor = Color.FromArgb(55, 65, 81);
+            btnSort.FlatStyle = FlatStyle.Flat;
+            btnSort.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnSort.ForeColor = Color.White;
+            btnSort.Location = new Point(242, 57);
+            btnSort.Name = "btnSort";
+            btnSort.Size = new Size(120, 29);
+            btnSort.TabIndex = 11;
+            btnSort.Text = "Ordenar Todo";
+            btnSort.UseVisualStyleBackColor = false;
+            btnSort.Click += btnSort_Click;
             // 
-            // cmbDirection
+            // btnLoadFile
             // 
-            cmbDirection.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbDirection.Font = new Font("Segoe UI", 9.25F);
-            cmbDirection.FormattingEnabled = true;
-            cmbDirection.Items.AddRange(new object[]
-            {
-                "Ascendente (A→Z, 0→9)",
-                "Descendente (Z→A, 9→0)"
-            });
-            cmbDirection.Location = new Point(348, 28);
-            cmbDirection.Name = "cmbDirection";
-            cmbDirection.Size = new Size(170, 25);
-            cmbDirection.TabIndex = 3;
-
+            btnLoadFile.BackColor = Color.White;
+            btnLoadFile.FlatStyle = FlatStyle.Standard;
+            btnLoadFile.Location = new Point(126, 57);
+            btnLoadFile.Name = "btnLoadFile";
+            btnLoadFile.Size = new Size(110, 29);
+            btnLoadFile.TabIndex = 10;
+            btnLoadFile.Text = "Cargar Archivo...";
+            btnLoadFile.UseVisualStyleBackColor = false;
+            btnLoadFile.Click += btnLoadFile_Click;
             // 
-            // lblScenario
+            // btnGenerate
             // 
-            lblScenario.AutoSize = true;
-            lblScenario.Font = new Font("Segoe UI", 9.25F);
-            lblScenario.Location = new Point(534, 32);
-            lblScenario.Name = "lblScenario";
-            lblScenario.Size = new Size(66, 17);
-            lblScenario.TabIndex = 4;
-            lblScenario.Text = "Escenario:";
-
-            // 
-            // cmbScenario
-            // 
-            cmbScenario.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbScenario.Font = new Font("Segoe UI", 9.25F);
-            cmbScenario.FormattingEnabled = true;
-            cmbScenario.Items.AddRange(new object[]
-            {
-                "Aleatorio",
-                "Ordenado",
-                "Invertido",
-                "Casi Ordenado",
-                "Entrada Manual"
-            });
-            cmbScenario.Location = new Point(606, 28);
-            cmbScenario.Name = "cmbScenario";
-            cmbScenario.Size = new Size(146, 25);
-            cmbScenario.TabIndex = 5;
-            cmbScenario.SelectedIndexChanged += cmbScenario_SelectedIndexChanged;
-
-            // 
-            // lblCount
-            // 
-            lblCount.AutoSize = true;
-            lblCount.Font = new Font("Segoe UI", 9.25F);
-            lblCount.Location = new Point(768, 32);
-            lblCount.Name = "lblCount";
-            lblCount.Size = new Size(63, 17);
-            lblCount.TabIndex = 6;
-            lblCount.Text = "Cantidad:";
-
-            // 
-            // numCount
-            // 
-            numCount.Font = new Font("Segoe UI", 9.25F);
-            numCount.Location = new Point(836, 29);
-            numCount.Maximum = new decimal(new int[] { 50000, 0, 0, 0 });
-            numCount.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
-            numCount.Name = "numCount";
-            numCount.Size = new Size(90, 24);
-            numCount.TabIndex = 7;
-            numCount.Value = new decimal(new int[] { 15, 0, 0, 0 });
-
+            btnGenerate.BackColor = Color.White;
+            btnGenerate.FlatStyle = FlatStyle.Standard;
+            btnGenerate.Location = new Point(14, 57);
+            btnGenerate.Name = "btnGenerate";
+            btnGenerate.Size = new Size(106, 29);
+            btnGenerate.TabIndex = 9;
+            btnGenerate.Text = "Generar Datos";
+            btnGenerate.UseVisualStyleBackColor = false;
+            btnGenerate.Click += btnGenerate_Click;
             // 
             // chkCaptureSteps
             // 
             chkCaptureSteps.AutoSize = true;
             chkCaptureSteps.Checked = true;
             chkCaptureSteps.CheckState = CheckState.Checked;
-            chkCaptureSteps.Font = new Font("Segoe UI", 9.25F);
-            chkCaptureSteps.Location = new Point(944, 31);
+            chkCaptureSteps.Location = new Point(888, 25);
             chkCaptureSteps.Name = "chkCaptureSteps";
-            chkCaptureSteps.Size = new Size(204, 21);
+            chkCaptureSteps.Size = new Size(262, 19);
             chkCaptureSteps.TabIndex = 8;
-            chkCaptureSteps.Text = "Traza paso a paso (≤30 elem.)";
+            chkCaptureSteps.Text = "Visualizacion grafica y traza (<= 30 elem.)";
             chkCaptureSteps.UseVisualStyleBackColor = true;
-
             // 
-            // btnGenerate
+            // numCount
             // 
-            btnGenerate.BackColor = Color.FromArgb(37, 99, 235);
-            btnGenerate.Cursor = Cursors.Hand;
-            btnGenerate.FlatAppearance.BorderSize = 0;
-            btnGenerate.FlatStyle = FlatStyle.Flat;
-            btnGenerate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnGenerate.ForeColor = Color.White;
-            btnGenerate.Location = new Point(16, 70);
-            btnGenerate.Name = "btnGenerate";
-            btnGenerate.Size = new Size(150, 36);
-            btnGenerate.TabIndex = 9;
-            btnGenerate.Text = "Generar Datos";
-            btnGenerate.UseVisualStyleBackColor = false;
-            btnGenerate.Click += btnGenerate_Click;
-
+            numCount.Location = new Point(774, 23);
+            numCount.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            numCount.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
+            numCount.Name = "numCount";
+            numCount.Size = new Size(94, 23);
+            numCount.TabIndex = 7;
+            numCount.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
-            // btnLoadFile
+            // lblCount
             // 
-            btnLoadFile.BackColor = Color.FromArgb(71, 85, 105);
-            btnLoadFile.Cursor = Cursors.Hand;
-            btnLoadFile.FlatAppearance.BorderSize = 0;
-            btnLoadFile.FlatStyle = FlatStyle.Flat;
-            btnLoadFile.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnLoadFile.ForeColor = Color.White;
-            btnLoadFile.Location = new Point(178, 70);
-            btnLoadFile.Name = "btnLoadFile";
-            btnLoadFile.Size = new Size(188, 36);
-            btnLoadFile.TabIndex = 10;
-            btnLoadFile.Text = "Cargar Archivo (.txt/.csv)";
-            btnLoadFile.UseVisualStyleBackColor = false;
-            btnLoadFile.Click += btnLoadFile_Click;
-
+            lblCount.AutoSize = true;
+            lblCount.Location = new Point(710, 26);
+            lblCount.Name = "lblCount";
+            lblCount.Size = new Size(58, 15);
+            lblCount.TabIndex = 6;
+            lblCount.Text = "Cantidad:";
             // 
-            // btnSort
+            // cmbScenario
             // 
-            btnSort.BackColor = Color.FromArgb(22, 163, 74);
-            btnSort.Cursor = Cursors.Hand;
-            btnSort.FlatAppearance.BorderSize = 0;
-            btnSort.FlatStyle = FlatStyle.Flat;
-            btnSort.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnSort.ForeColor = Color.White;
-            btnSort.Location = new Point(378, 70);
-            btnSort.Name = "btnSort";
-            btnSort.Size = new Size(196, 36);
-            btnSort.TabIndex = 11;
-            btnSort.Text = "Ejecutar Odd-Even Sort";
-            btnSort.UseVisualStyleBackColor = false;
-            btnSort.Click += btnSort_Click;
-
+            cmbScenario.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbScenario.FormattingEnabled = true;
+            cmbScenario.Items.AddRange(new object[] { "Aleatorio", "Ordenado", "Invertido", "Casi Ordenado", "Manual / Archivo" });
+            cmbScenario.Location = new Point(544, 23);
+            cmbScenario.Name = "cmbScenario";
+            cmbScenario.Size = new Size(150, 23);
+            cmbScenario.TabIndex = 5;
+            cmbScenario.SelectedIndexChanged += cmbScenario_SelectedIndexChanged;
             // 
-            // btnClear
+            // lblScenario
             // 
-            btnClear.BackColor = Color.FromArgb(226, 232, 240);
-            btnClear.Cursor = Cursors.Hand;
-            btnClear.FlatAppearance.BorderSize = 0;
-            btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnClear.ForeColor = Color.FromArgb(30, 41, 59);
-            btnClear.Location = new Point(586, 70);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(100, 36);
-            btnClear.TabIndex = 12;
-            btnClear.Text = "Limpiar";
-            btnClear.UseVisualStyleBackColor = false;
-            btnClear.Click += btnClear_Click;
-
+            lblScenario.AutoSize = true;
+            lblScenario.Location = new Point(478, 26);
+            lblScenario.Name = "lblScenario";
+            lblScenario.Size = new Size(60, 15);
+            lblScenario.TabIndex = 4;
+            lblScenario.Text = "Escenario:";
             // 
-            // lblStatus
+            // cmbDirection
             // 
-            lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblStatus.Font = new Font("Segoe UI", 9.25F);
-            lblStatus.ForeColor = Color.FromArgb(71, 85, 105);
-            lblStatus.Location = new Point(702, 79);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(450, 20);
-            lblStatus.TabIndex = 13;
-            lblStatus.Text = "Estado: Listo para generar o cargar datos.";
-
+            cmbDirection.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbDirection.FormattingEnabled = true;
+            cmbDirection.Items.AddRange(new object[] { "Ascendente (0->9 / A->Z)", "Descendente (9->0 / Z->A)" });
+            cmbDirection.Location = new Point(292, 23);
+            cmbDirection.Name = "cmbDirection";
+            cmbDirection.Size = new Size(172, 23);
+            cmbDirection.TabIndex = 3;
+            // 
+            // lblDirection
+            // 
+            lblDirection.AutoSize = true;
+            lblDirection.Location = new Point(242, 26);
+            lblDirection.Name = "lblDirection";
+            lblDirection.Size = new Size(44, 15);
+            lblDirection.TabIndex = 2;
+            lblDirection.Text = "Orden:";
+            // 
+            // cmbDataType
+            // 
+            cmbDataType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbDataType.FormattingEnabled = true;
+            cmbDataType.Items.AddRange(new object[] { "Enteros (int)", "Decimales (double)", "Decimales (decimal)", "Caracteres (char)", "Cadenas (string)" });
+            cmbDataType.Location = new Point(56, 23);
+            cmbDataType.Name = "cmbDataType";
+            cmbDataType.Size = new Size(170, 23);
+            cmbDataType.TabIndex = 1;
+            cmbDataType.SelectedIndexChanged += cmbDataType_SelectedIndexChanged;
+            // 
+            // lblDataType
+            // 
+            lblDataType.AutoSize = true;
+            lblDataType.Location = new Point(14, 26);
+            lblDataType.Name = "lblDataType";
+            lblDataType.Size = new Size(34, 15);
+            lblDataType.TabIndex = 0;
+            lblDataType.Text = "Tipo:";
+            // 
+            // grpMetrics
+            // 
+            grpMetrics.BackColor = Color.FromArgb(246, 247, 249);
+            grpMetrics.Controls.Add(tlpMetrics);
+            grpMetrics.Dock = DockStyle.Bottom;
+            grpMetrics.Location = new Point(0, 742);
+            grpMetrics.Name = "grpMetrics";
+            grpMetrics.Padding = new Padding(8, 6, 8, 8);
+            grpMetrics.Size = new Size(1260, 78);
+            grpMetrics.TabIndex = 3;
+            grpMetrics.TabStop = false;
+            grpMetrics.Text = "Metricas Exactas de Ejecucion";
+            // 
+            // tlpMetrics
+            // 
+            tlpMetrics.ColumnCount = 6;
+            tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpMetrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpMetrics.Controls.Add(pnlMetricTime, 0, 0);
+            tlpMetrics.Controls.Add(pnlMetricTicks, 1, 0);
+            tlpMetrics.Controls.Add(pnlMetricComparisons, 2, 0);
+            tlpMetrics.Controls.Add(pnlMetricSwaps, 3, 0);
+            tlpMetrics.Controls.Add(pnlMetricPasses, 4, 0);
+            tlpMetrics.Controls.Add(pnlMetricValidation, 5, 0);
+            tlpMetrics.Dock = DockStyle.Fill;
+            tlpMetrics.Location = new Point(8, 22);
+            tlpMetrics.Name = "tlpMetrics";
+            tlpMetrics.RowCount = 1;
+            tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpMetrics.Size = new Size(1244, 48);
+            tlpMetrics.TabIndex = 0;
+            // 
+            // pnlMetricTime
+            // 
+            pnlMetricTime.BackColor = Color.White;
+            pnlMetricTime.BorderStyle = BorderStyle.FixedSingle;
+            pnlMetricTime.Controls.Add(lblTimeMsValue);
+            pnlMetricTime.Controls.Add(lblTimeMsTitle);
+            pnlMetricTime.Dock = DockStyle.Fill;
+            pnlMetricTime.Location = new Point(3, 2);
+            pnlMetricTime.Margin = new Padding(3, 2, 3, 2);
+            pnlMetricTime.Name = "pnlMetricTime";
+            pnlMetricTime.Size = new Size(201, 44);
+            pnlMetricTime.TabIndex = 0;
+            // 
+            // lblTimeMsValue
+            // 
+            lblTimeMsValue.Dock = DockStyle.Fill;
+            lblTimeMsValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTimeMsValue.ForeColor = Color.FromArgb(32, 33, 36);
+            lblTimeMsValue.Location = new Point(0, 17);
+            lblTimeMsValue.Name = "lblTimeMsValue";
+            lblTimeMsValue.Size = new Size(199, 25);
+            lblTimeMsValue.TabIndex = 1;
+            lblTimeMsValue.Text = "0.000 ms";
+            lblTimeMsValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblTimeMsTitle
+            // 
+            lblTimeMsTitle.Dock = DockStyle.Top;
+            lblTimeMsTitle.Font = new Font("Segoe UI", 8F);
+            lblTimeMsTitle.ForeColor = Color.FromArgb(100, 105, 112);
+            lblTimeMsTitle.Location = new Point(0, 0);
+            lblTimeMsTitle.Name = "lblTimeMsTitle";
+            lblTimeMsTitle.Size = new Size(199, 17);
+            lblTimeMsTitle.TabIndex = 0;
+            lblTimeMsTitle.Text = "Tiempo (ms)";
+            lblTimeMsTitle.TextAlign = ContentAlignment.BottomCenter;
+            // 
+            // pnlMetricTicks
+            // 
+            pnlMetricTicks.BackColor = Color.White;
+            pnlMetricTicks.BorderStyle = BorderStyle.FixedSingle;
+            pnlMetricTicks.Controls.Add(lblTicksValue);
+            pnlMetricTicks.Controls.Add(lblTicksTitle);
+            pnlMetricTicks.Dock = DockStyle.Fill;
+            pnlMetricTicks.Location = new Point(210, 2);
+            pnlMetricTicks.Margin = new Padding(3, 2, 3, 2);
+            pnlMetricTicks.Name = "pnlMetricTicks";
+            pnlMetricTicks.Size = new Size(201, 44);
+            pnlMetricTicks.TabIndex = 1;
+            // 
+            // lblTicksValue
+            // 
+            lblTicksValue.Dock = DockStyle.Fill;
+            lblTicksValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTicksValue.ForeColor = Color.FromArgb(32, 33, 36);
+            lblTicksValue.Location = new Point(0, 17);
+            lblTicksValue.Name = "lblTicksValue";
+            lblTicksValue.Size = new Size(199, 25);
+            lblTicksValue.TabIndex = 1;
+            lblTicksValue.Text = "0";
+            lblTicksValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblTicksTitle
+            // 
+            lblTicksTitle.Dock = DockStyle.Top;
+            lblTicksTitle.Font = new Font("Segoe UI", 8F);
+            lblTicksTitle.ForeColor = Color.FromArgb(100, 105, 112);
+            lblTicksTitle.Location = new Point(0, 0);
+            lblTicksTitle.Name = "lblTicksTitle";
+            lblTicksTitle.Size = new Size(199, 17);
+            lblTicksTitle.TabIndex = 0;
+            lblTicksTitle.Text = "Ticks (Stopwatch)";
+            lblTicksTitle.TextAlign = ContentAlignment.BottomCenter;
+            // 
+            // pnlMetricComparisons
+            // 
+            pnlMetricComparisons.BackColor = Color.White;
+            pnlMetricComparisons.BorderStyle = BorderStyle.FixedSingle;
+            pnlMetricComparisons.Controls.Add(lblComparisonsValue);
+            pnlMetricComparisons.Controls.Add(lblComparisonsTitle);
+            pnlMetricComparisons.Dock = DockStyle.Fill;
+            pnlMetricComparisons.Location = new Point(417, 2);
+            pnlMetricComparisons.Margin = new Padding(3, 2, 3, 2);
+            pnlMetricComparisons.Name = "pnlMetricComparisons";
+            pnlMetricComparisons.Size = new Size(201, 44);
+            pnlMetricComparisons.TabIndex = 2;
+            // 
+            // lblComparisonsValue
+            // 
+            lblComparisonsValue.Dock = DockStyle.Fill;
+            lblComparisonsValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblComparisonsValue.ForeColor = Color.FromArgb(32, 33, 36);
+            lblComparisonsValue.Location = new Point(0, 17);
+            lblComparisonsValue.Name = "lblComparisonsValue";
+            lblComparisonsValue.Size = new Size(199, 25);
+            lblComparisonsValue.TabIndex = 1;
+            lblComparisonsValue.Text = "0";
+            lblComparisonsValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblComparisonsTitle
+            // 
+            lblComparisonsTitle.Dock = DockStyle.Top;
+            lblComparisonsTitle.Font = new Font("Segoe UI", 8F);
+            lblComparisonsTitle.ForeColor = Color.FromArgb(100, 105, 112);
+            lblComparisonsTitle.Location = new Point(0, 0);
+            lblComparisonsTitle.Name = "lblComparisonsTitle";
+            lblComparisonsTitle.Size = new Size(199, 17);
+            lblComparisonsTitle.TabIndex = 0;
+            lblComparisonsTitle.Text = "Comparaciones";
+            lblComparisonsTitle.TextAlign = ContentAlignment.BottomCenter;
+            // 
+            // pnlMetricSwaps
+            // 
+            pnlMetricSwaps.BackColor = Color.White;
+            pnlMetricSwaps.BorderStyle = BorderStyle.FixedSingle;
+            pnlMetricSwaps.Controls.Add(lblSwapsValue);
+            pnlMetricSwaps.Controls.Add(lblSwapsTitle);
+            pnlMetricSwaps.Dock = DockStyle.Fill;
+            pnlMetricSwaps.Location = new Point(624, 2);
+            pnlMetricSwaps.Margin = new Padding(3, 2, 3, 2);
+            pnlMetricSwaps.Name = "pnlMetricSwaps";
+            pnlMetricSwaps.Size = new Size(201, 44);
+            pnlMetricSwaps.TabIndex = 3;
+            // 
+            // lblSwapsValue
+            // 
+            lblSwapsValue.Dock = DockStyle.Fill;
+            lblSwapsValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblSwapsValue.ForeColor = Color.FromArgb(32, 33, 36);
+            lblSwapsValue.Location = new Point(0, 17);
+            lblSwapsValue.Name = "lblSwapsValue";
+            lblSwapsValue.Size = new Size(199, 25);
+            lblSwapsValue.TabIndex = 1;
+            lblSwapsValue.Text = "0";
+            lblSwapsValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblSwapsTitle
+            // 
+            lblSwapsTitle.Dock = DockStyle.Top;
+            lblSwapsTitle.Font = new Font("Segoe UI", 8F);
+            lblSwapsTitle.ForeColor = Color.FromArgb(100, 105, 112);
+            lblSwapsTitle.Location = new Point(0, 0);
+            lblSwapsTitle.Name = "lblSwapsTitle";
+            lblSwapsTitle.Size = new Size(199, 17);
+            lblSwapsTitle.TabIndex = 0;
+            lblSwapsTitle.Text = "Intercambios";
+            lblSwapsTitle.TextAlign = ContentAlignment.BottomCenter;
+            // 
+            // pnlMetricPasses
+            // 
+            pnlMetricPasses.BackColor = Color.White;
+            pnlMetricPasses.BorderStyle = BorderStyle.FixedSingle;
+            pnlMetricPasses.Controls.Add(lblPassesValue);
+            pnlMetricPasses.Controls.Add(lblPassesTitle);
+            pnlMetricPasses.Dock = DockStyle.Fill;
+            pnlMetricPasses.Location = new Point(831, 2);
+            pnlMetricPasses.Margin = new Padding(3, 2, 3, 2);
+            pnlMetricPasses.Name = "pnlMetricPasses";
+            pnlMetricPasses.Size = new Size(201, 44);
+            pnlMetricPasses.TabIndex = 4;
+            // 
+            // lblPassesValue
+            // 
+            lblPassesValue.Dock = DockStyle.Fill;
+            lblPassesValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPassesValue.ForeColor = Color.FromArgb(32, 33, 36);
+            lblPassesValue.Location = new Point(0, 17);
+            lblPassesValue.Name = "lblPassesValue";
+            lblPassesValue.Size = new Size(199, 25);
+            lblPassesValue.TabIndex = 1;
+            lblPassesValue.Text = "0 / 0";
+            lblPassesValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblPassesTitle
+            // 
+            lblPassesTitle.Dock = DockStyle.Top;
+            lblPassesTitle.Font = new Font("Segoe UI", 8F);
+            lblPassesTitle.ForeColor = Color.FromArgb(100, 105, 112);
+            lblPassesTitle.Location = new Point(0, 0);
+            lblPassesTitle.Name = "lblPassesTitle";
+            lblPassesTitle.Size = new Size(199, 17);
+            lblPassesTitle.TabIndex = 0;
+            lblPassesTitle.Text = "Pasadas / Ciclos";
+            lblPassesTitle.TextAlign = ContentAlignment.BottomCenter;
+            // 
+            // pnlMetricValidation
+            // 
+            pnlMetricValidation.BackColor = Color.White;
+            pnlMetricValidation.BorderStyle = BorderStyle.FixedSingle;
+            pnlMetricValidation.Controls.Add(lblValidationValue);
+            pnlMetricValidation.Controls.Add(lblValidationTitle);
+            pnlMetricValidation.Dock = DockStyle.Fill;
+            pnlMetricValidation.Location = new Point(1038, 2);
+            pnlMetricValidation.Margin = new Padding(3, 2, 3, 2);
+            pnlMetricValidation.Name = "pnlMetricValidation";
+            pnlMetricValidation.Size = new Size(203, 44);
+            pnlMetricValidation.TabIndex = 5;
+            // 
+            // lblValidationValue
+            // 
+            lblValidationValue.Dock = DockStyle.Fill;
+            lblValidationValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblValidationValue.ForeColor = Color.FromArgb(75, 85, 99);
+            lblValidationValue.Location = new Point(0, 17);
+            lblValidationValue.Name = "lblValidationValue";
+            lblValidationValue.Size = new Size(201, 25);
+            lblValidationValue.TabIndex = 1;
+            lblValidationValue.Text = "Pendiente";
+            lblValidationValue.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblValidationTitle
+            // 
+            lblValidationTitle.Dock = DockStyle.Top;
+            lblValidationTitle.Font = new Font("Segoe UI", 8F);
+            lblValidationTitle.ForeColor = Color.FromArgb(100, 105, 112);
+            lblValidationTitle.Location = new Point(0, 0);
+            lblValidationTitle.Name = "lblValidationTitle";
+            lblValidationTitle.Size = new Size(201, 17);
+            lblValidationTitle.TabIndex = 0;
+            lblValidationTitle.Text = "Validacion";
+            lblValidationTitle.TextAlign = ContentAlignment.BottomCenter;
+            // 
+            // tlpMain
+            // 
+            tlpMain.ColumnCount = 3;
+            tlpMain.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 230F));
+            tlpMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
+            tlpMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+            tlpMain.Controls.Add(tlpLists, 0, 0);
+            tlpMain.Controls.Add(grpVisualizer, 1, 0);
+            tlpMain.Controls.Add(grpSteps, 2, 0);
+            tlpMain.Dock = DockStyle.Fill;
+            tlpMain.Location = new Point(0, 148);
+            tlpMain.Name = "tlpMain";
+            tlpMain.Padding = new Padding(8, 6, 8, 4);
+            tlpMain.RowCount = 1;
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpMain.Size = new Size(1260, 594);
+            tlpMain.TabIndex = 2;
+            // 
+            // tlpLists
+            // 
+            tlpLists.ColumnCount = 1;
+            tlpLists.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlpLists.Controls.Add(grpOriginal, 0, 0);
+            tlpLists.Controls.Add(grpSorted, 0, 1);
+            tlpLists.Dock = DockStyle.Fill;
+            tlpLists.Location = new Point(8, 6);
+            tlpLists.Margin = new Padding(0, 0, 6, 0);
+            tlpLists.Name = "tlpLists";
+            tlpLists.RowCount = 2;
+            tlpLists.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tlpLists.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tlpLists.Size = new Size(224, 584);
+            tlpLists.TabIndex = 0;
             // 
             // grpOriginal
             // 
-            grpOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            grpOriginal.BackColor = Color.White;
             grpOriginal.Controls.Add(txtOriginal);
             grpOriginal.Controls.Add(lblOriginalCount);
-            grpOriginal.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            grpOriginal.ForeColor = Color.FromArgb(30, 41, 59);
-            grpOriginal.Location = new Point(16, 214);
+            grpOriginal.Dock = DockStyle.Fill;
+            grpOriginal.Location = new Point(0, 0);
+            grpOriginal.Margin = new Padding(0, 0, 0, 4);
             grpOriginal.Name = "grpOriginal";
-            grpOriginal.Size = new Size(375, 386);
-            grpOriginal.TabIndex = 2;
+            grpOriginal.Padding = new Padding(6);
+            grpOriginal.Size = new Size(224, 288);
+            grpOriginal.TabIndex = 0;
             grpOriginal.TabStop = false;
-            grpOriginal.Text = "Lista Original (Editable en modo Manual)";
-
-            // 
-            // lblOriginalCount
-            // 
-            lblOriginalCount.AutoSize = true;
-            lblOriginalCount.Font = new Font("Segoe UI", 8.75F);
-            lblOriginalCount.ForeColor = Color.FromArgb(100, 116, 139);
-            lblOriginalCount.Location = new Point(12, 24);
-            lblOriginalCount.Name = "lblOriginalCount";
-            lblOriginalCount.Size = new Size(80, 15);
-            lblOriginalCount.TabIndex = 0;
-            lblOriginalCount.Text = "Elementos: 0";
-
+            grpOriginal.Text = "Lista Original";
             // 
             // txtOriginal
             // 
-            txtOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtOriginal.BackColor = Color.FromArgb(248, 250, 252);
-            txtOriginal.BorderStyle = BorderStyle.FixedSingle;
-            txtOriginal.Font = new Font("Consolas", 10F);
-            txtOriginal.Location = new Point(12, 46);
+            txtOriginal.Dock = DockStyle.Fill;
+            txtOriginal.Font = new Font("Consolas", 9.5F);
+            txtOriginal.Location = new Point(6, 39);
             txtOriginal.Multiline = true;
             txtOriginal.Name = "txtOriginal";
+            txtOriginal.ReadOnly = true;
             txtOriginal.ScrollBars = ScrollBars.Vertical;
-            txtOriginal.Size = new Size(351, 326);
+            txtOriginal.Size = new Size(212, 243);
             txtOriginal.TabIndex = 1;
-
+            // 
+            // lblOriginalCount
+            // 
+            lblOriginalCount.Dock = DockStyle.Top;
+            lblOriginalCount.Font = new Font("Segoe UI", 8.5F);
+            lblOriginalCount.ForeColor = Color.FromArgb(90, 95, 102);
+            lblOriginalCount.Location = new Point(6, 19);
+            lblOriginalCount.Name = "lblOriginalCount";
+            lblOriginalCount.Size = new Size(212, 20);
+            lblOriginalCount.TabIndex = 0;
+            lblOriginalCount.Text = "Elementos: 0";
             // 
             // grpSorted
             // 
-            grpSorted.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            grpSorted.BackColor = Color.White;
             grpSorted.Controls.Add(txtSorted);
             grpSorted.Controls.Add(lblSortedCount);
-            grpSorted.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            grpSorted.ForeColor = Color.FromArgb(30, 41, 59);
-            grpSorted.Location = new Point(403, 214);
+            grpSorted.Dock = DockStyle.Fill;
+            grpSorted.Location = new Point(0, 296);
+            grpSorted.Margin = new Padding(0, 4, 0, 0);
             grpSorted.Name = "grpSorted";
-            grpSorted.Size = new Size(375, 386);
-            grpSorted.TabIndex = 3;
+            grpSorted.Padding = new Padding(6);
+            grpSorted.Size = new Size(224, 288);
+            grpSorted.TabIndex = 1;
             grpSorted.TabStop = false;
-            grpSorted.Text = "Lista Ordenada (Resultado)";
-
-            // 
-            // lblSortedCount
-            // 
-            lblSortedCount.AutoSize = true;
-            lblSortedCount.Font = new Font("Segoe UI", 8.75F);
-            lblSortedCount.ForeColor = Color.FromArgb(100, 116, 139);
-            lblSortedCount.Location = new Point(12, 24);
-            lblSortedCount.Name = "lblSortedCount";
-            lblSortedCount.Size = new Size(80, 15);
-            lblSortedCount.TabIndex = 0;
-            lblSortedCount.Text = "Elementos: 0";
-
+            grpSorted.Text = "Lista Ordenada";
             // 
             // txtSorted
             // 
-            txtSorted.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            txtSorted.BackColor = Color.FromArgb(240, 253, 244);
-            txtSorted.BorderStyle = BorderStyle.FixedSingle;
-            txtSorted.Font = new Font("Consolas", 10F);
-            txtSorted.Location = new Point(12, 46);
+            txtSorted.BackColor = Color.FromArgb(248, 250, 252);
+            txtSorted.Dock = DockStyle.Fill;
+            txtSorted.Font = new Font("Consolas", 9.5F);
+            txtSorted.Location = new Point(6, 39);
             txtSorted.Multiline = true;
             txtSorted.Name = "txtSorted";
             txtSorted.ReadOnly = true;
             txtSorted.ScrollBars = ScrollBars.Vertical;
-            txtSorted.Size = new Size(351, 326);
+            txtSorted.Size = new Size(212, 243);
             txtSorted.TabIndex = 1;
-
+            // 
+            // lblSortedCount
+            // 
+            lblSortedCount.Dock = DockStyle.Top;
+            lblSortedCount.Font = new Font("Segoe UI", 8.5F);
+            lblSortedCount.ForeColor = Color.FromArgb(90, 95, 102);
+            lblSortedCount.Location = new Point(6, 19);
+            lblSortedCount.Name = "lblSortedCount";
+            lblSortedCount.Size = new Size(212, 20);
+            lblSortedCount.TabIndex = 0;
+            lblSortedCount.Text = "Elementos: 0";
+            // 
+            // grpVisualizer
+            // 
+            grpVisualizer.Controls.Add(picVisualizer);
+            grpVisualizer.Controls.Add(pnlStepInfo);
+            grpVisualizer.Controls.Add(pnlPlayback);
+            grpVisualizer.Dock = DockStyle.Fill;
+            grpVisualizer.Location = new Point(238, 6);
+            grpVisualizer.Margin = new Padding(0, 0, 6, 0);
+            grpVisualizer.Name = "grpVisualizer";
+            grpVisualizer.Padding = new Padding(8);
+            grpVisualizer.Size = new Size(605, 584);
+            grpVisualizer.TabIndex = 1;
+            grpVisualizer.TabStop = false;
+            grpVisualizer.Text = "Grafica y Demostracion Lenta Paso a Paso";
+            // 
+            // picVisualizer
+            // 
+            picVisualizer.BackColor = Color.White;
+            picVisualizer.BorderStyle = BorderStyle.FixedSingle;
+            picVisualizer.Dock = DockStyle.Fill;
+            picVisualizer.Location = new Point(8, 108);
+            picVisualizer.Name = "picVisualizer";
+            picVisualizer.Size = new Size(589, 468);
+            picVisualizer.TabIndex = 2;
+            picVisualizer.TabStop = false;
+            picVisualizer.Paint += picVisualizer_Paint;
+            picVisualizer.Resize += picVisualizer_Resize;
+            // 
+            // pnlStepInfo
+            // 
+            pnlStepInfo.BackColor = Color.White;
+            pnlStepInfo.BorderStyle = BorderStyle.FixedSingle;
+            pnlStepInfo.Controls.Add(lblStepProgress);
+            pnlStepInfo.Controls.Add(lblCurrentAction);
+            pnlStepInfo.Controls.Add(lblCurrentPhase);
+            pnlStepInfo.Dock = DockStyle.Top;
+            pnlStepInfo.Location = new Point(8, 60);
+            pnlStepInfo.Name = "pnlStepInfo";
+            pnlStepInfo.Padding = new Padding(8, 4, 8, 4);
+            pnlStepInfo.Size = new Size(589, 48);
+            pnlStepInfo.TabIndex = 1;
+            // 
+            // lblStepProgress
+            // 
+            lblStepProgress.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblStepProgress.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            lblStepProgress.ForeColor = Color.FromArgb(75, 85, 99);
+            lblStepProgress.Location = new Point(460, 4);
+            lblStepProgress.Name = "lblStepProgress";
+            lblStepProgress.Size = new Size(119, 20);
+            lblStepProgress.TabIndex = 2;
+            lblStepProgress.Text = "Paso 0 / 0";
+            lblStepProgress.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblCurrentAction
+            // 
+            lblCurrentAction.AutoEllipsis = true;
+            lblCurrentAction.Dock = DockStyle.Fill;
+            lblCurrentAction.Font = new Font("Segoe UI", 8.5F);
+            lblCurrentAction.ForeColor = Color.FromArgb(75, 85, 99);
+            lblCurrentAction.Location = new Point(8, 24);
+            lblCurrentAction.Name = "lblCurrentAction";
+            lblCurrentAction.Size = new Size(571, 18);
+            lblCurrentAction.TabIndex = 1;
+            lblCurrentAction.Text = "Presiona 'Reproducir' o 'Siguiente' para observar cada comparacion e intercambio.";
+            lblCurrentAction.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCurrentPhase
+            // 
+            lblCurrentPhase.AutoEllipsis = true;
+            lblCurrentPhase.Dock = DockStyle.Top;
+            lblCurrentPhase.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCurrentPhase.ForeColor = Color.FromArgb(32, 33, 36);
+            lblCurrentPhase.Location = new Point(8, 4);
+            lblCurrentPhase.Name = "lblCurrentPhase";
+            lblCurrentPhase.Padding = new Padding(0, 0, 125, 0);
+            lblCurrentPhase.Size = new Size(571, 20);
+            lblCurrentPhase.TabIndex = 0;
+            lblCurrentPhase.Text = "Estado inicial";
+            lblCurrentPhase.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlPlayback
+            // 
+            pnlPlayback.Controls.Add(cmbSpeed);
+            pnlPlayback.Controls.Add(lblSpeed);
+            pnlPlayback.Controls.Add(btnEndSteps);
+            pnlPlayback.Controls.Add(btnNextStep);
+            pnlPlayback.Controls.Add(btnPlayPause);
+            pnlPlayback.Controls.Add(btnPrevStep);
+            pnlPlayback.Controls.Add(btnResetSteps);
+            pnlPlayback.Dock = DockStyle.Top;
+            pnlPlayback.Location = new Point(8, 19);
+            pnlPlayback.Name = "pnlPlayback";
+            pnlPlayback.Size = new Size(589, 41);
+            pnlPlayback.TabIndex = 0;
+            // 
+            // cmbSpeed
+            // 
+            cmbSpeed.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpeed.FormattingEnabled = true;
+            cmbSpeed.Items.AddRange(new object[] { "Muy Lento (1500 ms)", "Lento (900 ms)", "Normal (450 ms)", "Rapido (150 ms)" });
+            cmbSpeed.Location = new Point(372, 8);
+            cmbSpeed.Name = "cmbSpeed";
+            cmbSpeed.Size = new Size(120, 23);
+            cmbSpeed.TabIndex = 6;
+            cmbSpeed.SelectedIndexChanged += cmbSpeed_SelectedIndexChanged;
+            // 
+            // lblSpeed
+            // 
+            lblSpeed.AutoSize = true;
+            lblSpeed.Location = new Point(312, 11);
+            lblSpeed.Name = "lblSpeed";
+            lblSpeed.Size = new Size(58, 15);
+            lblSpeed.TabIndex = 5;
+            lblSpeed.Text = "Velocidad:";
+            // 
+            // btnEndSteps
+            // 
+            btnEndSteps.BackColor = Color.White;
+            btnEndSteps.FlatStyle = FlatStyle.Standard;
+            btnEndSteps.Location = new Point(256, 6);
+            btnEndSteps.Name = "btnEndSteps";
+            btnEndSteps.Size = new Size(50, 27);
+            btnEndSteps.TabIndex = 4;
+            btnEndSteps.Text = "Final";
+            btnEndSteps.UseVisualStyleBackColor = false;
+            btnEndSteps.Click += btnEndSteps_Click;
+            // 
+            // btnNextStep
+            // 
+            btnNextStep.BackColor = Color.White;
+            btnNextStep.FlatStyle = FlatStyle.Standard;
+            btnNextStep.Location = new Point(192, 6);
+            btnNextStep.Name = "btnNextStep";
+            btnNextStep.Size = new Size(60, 27);
+            btnNextStep.TabIndex = 3;
+            btnNextStep.Text = "Siguiente";
+            btnNextStep.UseVisualStyleBackColor = false;
+            btnNextStep.Click += btnNextStep_Click;
+            // 
+            // btnPlayPause
+            // 
+            btnPlayPause.BackColor = Color.FromArgb(55, 65, 81);
+            btnPlayPause.FlatAppearance.BorderColor = Color.FromArgb(55, 65, 81);
+            btnPlayPause.FlatStyle = FlatStyle.Flat;
+            btnPlayPause.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnPlayPause.ForeColor = Color.White;
+            btnPlayPause.Location = new Point(108, 6);
+            btnPlayPause.Name = "btnPlayPause";
+            btnPlayPause.Size = new Size(80, 27);
+            btnPlayPause.TabIndex = 2;
+            btnPlayPause.Text = "Reproducir";
+            btnPlayPause.UseVisualStyleBackColor = false;
+            btnPlayPause.Click += btnPlayPause_Click;
+            // 
+            // btnPrevStep
+            // 
+            btnPrevStep.BackColor = Color.White;
+            btnPrevStep.FlatStyle = FlatStyle.Standard;
+            btnPrevStep.Location = new Point(52, 6);
+            btnPrevStep.Name = "btnPrevStep";
+            btnPrevStep.Size = new Size(52, 27);
+            btnPrevStep.TabIndex = 1;
+            btnPrevStep.Text = "Atras";
+            btnPrevStep.UseVisualStyleBackColor = false;
+            btnPrevStep.Click += btnPrevStep_Click;
+            // 
+            // btnResetSteps
+            // 
+            btnResetSteps.BackColor = Color.White;
+            btnResetSteps.FlatStyle = FlatStyle.Standard;
+            btnResetSteps.Location = new Point(0, 6);
+            btnResetSteps.Name = "btnResetSteps";
+            btnResetSteps.Size = new Size(48, 27);
+            btnResetSteps.TabIndex = 0;
+            btnResetSteps.Text = "Inicio";
+            btnResetSteps.UseVisualStyleBackColor = false;
+            btnResetSteps.Click += btnResetSteps_Click;
             // 
             // grpSteps
             // 
-            grpSteps.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            grpSteps.BackColor = Color.White;
             grpSteps.Controls.Add(dgvSteps);
             grpSteps.Controls.Add(lblStepSummary);
-            grpSteps.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            grpSteps.ForeColor = Color.FromArgb(30, 41, 59);
-            grpSteps.Location = new Point(790, 214);
+            grpSteps.Dock = DockStyle.Fill;
+            grpSteps.Location = new Point(849, 6);
+            grpSteps.Margin = new Padding(0);
             grpSteps.Name = "grpSteps";
-            grpSteps.Size = new Size(394, 386);
-            grpSteps.TabIndex = 4;
+            grpSteps.Padding = new Padding(8);
+            grpSteps.Size = new Size(403, 584);
+            grpSteps.TabIndex = 2;
             grpSteps.TabStop = false;
-            grpSteps.Text = "Traza Paso a Paso (Fases Impar / Par)";
-
-            // 
-            // lblStepSummary
-            // 
-            lblStepSummary.AutoSize = true;
-            lblStepSummary.Font = new Font("Segoe UI", 8.75F);
-            lblStepSummary.ForeColor = Color.FromArgb(100, 116, 139);
-            lblStepSummary.Location = new Point(12, 24);
-            lblStepSummary.Name = "lblStepSummary";
-            lblStepSummary.Size = new Size(275, 15);
-            lblStepSummary.TabIndex = 0;
-            lblStepSummary.Text = "Activa con ≤ 30 elementos para inspeccionar fases";
-
+            grpSteps.Text = "Traza Paso a Paso";
             // 
             // dgvSteps
             // 
             dgvSteps.AllowUserToAddRows = false;
             dgvSteps.AllowUserToDeleteRows = false;
-            dgvSteps.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvSteps.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvSteps.BackgroundColor = Color.FromArgb(248, 250, 252);
+            dgvSteps.BackgroundColor = Color.White;
+            dgvSteps.BorderStyle = BorderStyle.FixedSingle;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(241, 243, 245);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(32, 33, 36);
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvSteps.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvSteps.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSteps.Columns.AddRange(new DataGridViewColumn[]
-            {
-                colCycle,
-                colPhase,
-                colPair,
-                colAction,
-                colState
-            });
-            dgvSteps.Location = new Point(12, 46);
+            dgvSteps.Columns.AddRange(new DataGridViewColumn[] { colCycle, colPhase, colPair, colAction, colState });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Consolas", 8.5F);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(32, 33, 36);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(219, 229, 242);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(20, 20, 20);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgvSteps.DefaultCellStyle = dataGridViewCellStyle2;
+            dgvSteps.Dock = DockStyle.Fill;
+            dgvSteps.EnableHeadersVisualStyles = false;
+            dgvSteps.Location = new Point(8, 39);
+            dgvSteps.MultiSelect = false;
             dgvSteps.Name = "dgvSteps";
             dgvSteps.ReadOnly = true;
             dgvSteps.RowHeadersVisible = false;
             dgvSteps.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSteps.Size = new Size(370, 326);
+            dgvSteps.Size = new Size(387, 537);
             dgvSteps.TabIndex = 1;
-
+            dgvSteps.SelectionChanged += dgvSteps_SelectionChanged;
             // 
             // colCycle
             // 
-            colCycle.FillWeight = 14F;
+            colCycle.FillWeight = 13F;
             colCycle.HeaderText = "Ciclo";
             colCycle.Name = "colCycle";
             colCycle.ReadOnly = true;
-
             // 
             // colPhase
             // 
@@ -520,281 +949,91 @@
             colPhase.HeaderText = "Fase";
             colPhase.Name = "colPhase";
             colPhase.ReadOnly = true;
-
             // 
             // colPair
             // 
-            colPair.FillWeight = 22F;
+            colPair.FillWeight = 18F;
             colPair.HeaderText = "Par";
             colPair.Name = "colPair";
             colPair.ReadOnly = true;
-
             // 
             // colAction
             // 
-            colAction.FillWeight = 18F;
-            colAction.HeaderText = "Acción";
+            colAction.FillWeight = 23F;
+            colAction.HeaderText = "Accion";
             colAction.Name = "colAction";
             colAction.ReadOnly = true;
-
             // 
             // colState
             // 
             colState.FillWeight = 30F;
-            colState.HeaderText = "Estado";
+            colState.HeaderText = "Arreglo";
             colState.Name = "colState";
             colState.ReadOnly = true;
-
             // 
-            // grpMetrics
+            // lblStepSummary
             // 
-            grpMetrics.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            grpMetrics.BackColor = Color.White;
-            grpMetrics.Controls.Add(pnlMetricValidation);
-            grpMetrics.Controls.Add(pnlMetricPasses);
-            grpMetrics.Controls.Add(pnlMetricSwaps);
-            grpMetrics.Controls.Add(pnlMetricComparisons);
-            grpMetrics.Controls.Add(pnlMetricTicks);
-            grpMetrics.Controls.Add(pnlMetricTime);
-            grpMetrics.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            grpMetrics.ForeColor = Color.FromArgb(30, 41, 59);
-            grpMetrics.Location = new Point(16, 610);
-            grpMetrics.Name = "grpMetrics";
-            grpMetrics.Size = new Size(1168, 134);
-            grpMetrics.TabIndex = 5;
-            grpMetrics.TabStop = false;
-            grpMetrics.Text = "Métricas de Ejecución (Stopwatch e Instrumentación)";
-
-            // 
-            // pnlMetricTime
-            // 
-            pnlMetricTime.BackColor = Color.FromArgb(239, 246, 255);
-            pnlMetricTime.BorderStyle = BorderStyle.FixedSingle;
-            pnlMetricTime.Controls.Add(lblTimeMsValue);
-            pnlMetricTime.Controls.Add(lblTimeMsTitle);
-            pnlMetricTime.Location = new Point(14, 28);
-            pnlMetricTime.Name = "pnlMetricTime";
-            pnlMetricTime.Size = new Size(180, 90);
-            pnlMetricTime.TabIndex = 0;
-
-            lblTimeMsTitle.AutoSize = true;
-            lblTimeMsTitle.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
-            lblTimeMsTitle.ForeColor = Color.FromArgb(30, 64, 175);
-            lblTimeMsTitle.Location = new Point(12, 12);
-            lblTimeMsTitle.Name = "lblTimeMsTitle";
-            lblTimeMsTitle.Size = new Size(80, 15);
-            lblTimeMsTitle.TabIndex = 0;
-            lblTimeMsTitle.Text = "Tiempo (ms)";
-
-            lblTimeMsValue.AutoSize = true;
-            lblTimeMsValue.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTimeMsValue.ForeColor = Color.FromArgb(15, 23, 42);
-            lblTimeMsValue.Location = new Point(12, 42);
-            lblTimeMsValue.Name = "lblTimeMsValue";
-            lblTimeMsValue.Size = new Size(92, 25);
-            lblTimeMsValue.TabIndex = 1;
-            lblTimeMsValue.Text = "0.000 ms";
-
-            // 
-            // pnlMetricTicks
-            // 
-            pnlMetricTicks.BackColor = Color.FromArgb(241, 245, 249);
-            pnlMetricTicks.BorderStyle = BorderStyle.FixedSingle;
-            pnlMetricTicks.Controls.Add(lblTicksValue);
-            pnlMetricTicks.Controls.Add(lblTicksTitle);
-            pnlMetricTicks.Location = new Point(206, 28);
-            pnlMetricTicks.Name = "pnlMetricTicks";
-            pnlMetricTicks.Size = new Size(180, 90);
-            pnlMetricTicks.TabIndex = 1;
-
-            lblTicksTitle.AutoSize = true;
-            lblTicksTitle.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
-            lblTicksTitle.ForeColor = Color.FromArgb(51, 65, 85);
-            lblTicksTitle.Location = new Point(12, 12);
-            lblTicksTitle.Name = "lblTicksTitle";
-            lblTicksTitle.Size = new Size(110, 15);
-            lblTicksTitle.TabIndex = 0;
-            lblTicksTitle.Text = "Ticks (Stopwatch)";
-
-            lblTicksValue.AutoSize = true;
-            lblTicksValue.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTicksValue.ForeColor = Color.FromArgb(15, 23, 42);
-            lblTicksValue.Location = new Point(12, 42);
-            lblTicksValue.Name = "lblTicksValue";
-            lblTicksValue.Size = new Size(24, 25);
-            lblTicksValue.TabIndex = 1;
-            lblTicksValue.Text = "0";
-
-            // 
-            // pnlMetricComparisons
-            // 
-            pnlMetricComparisons.BackColor = Color.FromArgb(254, 249, 195);
-            pnlMetricComparisons.BorderStyle = BorderStyle.FixedSingle;
-            pnlMetricComparisons.Controls.Add(lblComparisonsValue);
-            pnlMetricComparisons.Controls.Add(lblComparisonsTitle);
-            pnlMetricComparisons.Location = new Point(398, 28);
-            pnlMetricComparisons.Name = "pnlMetricComparisons";
-            pnlMetricComparisons.Size = new Size(180, 90);
-            pnlMetricComparisons.TabIndex = 2;
-
-            lblComparisonsTitle.AutoSize = true;
-            lblComparisonsTitle.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
-            lblComparisonsTitle.ForeColor = Color.FromArgb(133, 77, 14);
-            lblComparisonsTitle.Location = new Point(12, 12);
-            lblComparisonsTitle.Name = "lblComparisonsTitle";
-            lblComparisonsTitle.Size = new Size(96, 15);
-            lblComparisonsTitle.TabIndex = 0;
-            lblComparisonsTitle.Text = "Comparaciones";
-
-            lblComparisonsValue.AutoSize = true;
-            lblComparisonsValue.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblComparisonsValue.ForeColor = Color.FromArgb(15, 23, 42);
-            lblComparisonsValue.Location = new Point(12, 42);
-            lblComparisonsValue.Name = "lblComparisonsValue";
-            lblComparisonsValue.Size = new Size(24, 25);
-            lblComparisonsValue.TabIndex = 1;
-            lblComparisonsValue.Text = "0";
-
-            // 
-            // pnlMetricSwaps
-            // 
-            pnlMetricSwaps.BackColor = Color.FromArgb(254, 226, 226);
-            pnlMetricSwaps.BorderStyle = BorderStyle.FixedSingle;
-            pnlMetricSwaps.Controls.Add(lblSwapsValue);
-            pnlMetricSwaps.Controls.Add(lblSwapsTitle);
-            pnlMetricSwaps.Location = new Point(590, 28);
-            pnlMetricSwaps.Name = "pnlMetricSwaps";
-            pnlMetricSwaps.Size = new Size(180, 90);
-            pnlMetricSwaps.TabIndex = 3;
-
-            lblSwapsTitle.AutoSize = true;
-            lblSwapsTitle.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
-            lblSwapsTitle.ForeColor = Color.FromArgb(153, 27, 27);
-            lblSwapsTitle.Location = new Point(12, 12);
-            lblSwapsTitle.Name = "lblSwapsTitle";
-            lblSwapsTitle.Size = new Size(86, 15);
-            lblSwapsTitle.TabIndex = 0;
-            lblSwapsTitle.Text = "Intercambios";
-
-            lblSwapsValue.AutoSize = true;
-            lblSwapsValue.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblSwapsValue.ForeColor = Color.FromArgb(15, 23, 42);
-            lblSwapsValue.Location = new Point(12, 42);
-            lblSwapsValue.Name = "lblSwapsValue";
-            lblSwapsValue.Size = new Size(24, 25);
-            lblSwapsValue.TabIndex = 1;
-            lblSwapsValue.Text = "0";
-
-            // 
-            // pnlMetricPasses
-            // 
-            pnlMetricPasses.BackColor = Color.FromArgb(243, 232, 255);
-            pnlMetricPasses.BorderStyle = BorderStyle.FixedSingle;
-            pnlMetricPasses.Controls.Add(lblPassesValue);
-            pnlMetricPasses.Controls.Add(lblPassesTitle);
-            pnlMetricPasses.Location = new Point(782, 28);
-            pnlMetricPasses.Name = "pnlMetricPasses";
-            pnlMetricPasses.Size = new Size(180, 90);
-            pnlMetricPasses.TabIndex = 4;
-
-            lblPassesTitle.AutoSize = true;
-            lblPassesTitle.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
-            lblPassesTitle.ForeColor = Color.FromArgb(107, 33, 168);
-            lblPassesTitle.Location = new Point(12, 12);
-            lblPassesTitle.Name = "lblPassesTitle";
-            lblPassesTitle.Size = new Size(105, 15);
-            lblPassesTitle.TabIndex = 0;
-            lblPassesTitle.Text = "Pasadas / Ciclos";
-
-            lblPassesValue.AutoSize = true;
-            lblPassesValue.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblPassesValue.ForeColor = Color.FromArgb(15, 23, 42);
-            lblPassesValue.Location = new Point(12, 42);
-            lblPassesValue.Name = "lblPassesValue";
-            lblPassesValue.Size = new Size(48, 25);
-            lblPassesValue.TabIndex = 1;
-            lblPassesValue.Text = "0 / 0";
-
-            // 
-            // pnlMetricValidation
-            // 
-            pnlMetricValidation.BackColor = Color.FromArgb(220, 252, 231);
-            pnlMetricValidation.BorderStyle = BorderStyle.FixedSingle;
-            pnlMetricValidation.Controls.Add(lblValidationValue);
-            pnlMetricValidation.Controls.Add(lblValidationTitle);
-            pnlMetricValidation.Location = new Point(974, 28);
-            pnlMetricValidation.Name = "pnlMetricValidation";
-            pnlMetricValidation.Size = new Size(180, 90);
-            pnlMetricValidation.TabIndex = 5;
-
-            lblValidationTitle.AutoSize = true;
-            lblValidationTitle.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
-            lblValidationTitle.ForeColor = Color.FromArgb(22, 101, 52);
-            lblValidationTitle.Location = new Point(12, 12);
-            lblValidationTitle.Name = "lblValidationTitle";
-            lblValidationTitle.Size = new Size(70, 15);
-            lblValidationTitle.TabIndex = 0;
-            lblValidationTitle.Text = "Validación";
-
-            lblValidationValue.AutoSize = true;
-            lblValidationValue.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblValidationValue.ForeColor = Color.FromArgb(22, 101, 52);
-            lblValidationValue.Location = new Point(12, 42);
-            lblValidationValue.Name = "lblValidationValue";
-            lblValidationValue.Size = new Size(92, 24);
-            lblValidationValue.TabIndex = 1;
-            lblValidationValue.Text = "Pendiente";
-
+            lblStepSummary.Dock = DockStyle.Top;
+            lblStepSummary.Font = new Font("Segoe UI", 8.5F);
+            lblStepSummary.ForeColor = Color.FromArgb(90, 95, 102);
+            lblStepSummary.Location = new Point(8, 19);
+            lblStepSummary.Name = "lblStepSummary";
+            lblStepSummary.Size = new Size(387, 20);
+            lblStepSummary.TabIndex = 0;
+            lblStepSummary.Text = "Haz clic en una fila para inspeccionar ese paso en la grafica";
             // 
             // openFileDialog
             // 
-            openFileDialog.Filter = "Archivos de texto o CSV (*.txt;*.csv)|*.txt;*.csv|Todos los archivos (*.*)|*.*";
-            openFileDialog.Title = "Seleccionar conjunto de datos para ordenar";
-
+            openFileDialog.Filter = "Archivos de texto y CSV (*.txt;*.csv)|*.txt;*.csv|Todos los archivos (*.*)|*.*";
+            openFileDialog.Title = "Seleccionar archivo de datos";
+            // 
+            // tmrPlayback
+            // 
+            tmrPlayback.Interval = 900;
+            tmrPlayback.Tick += tmrPlayback_Tick;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(241, 245, 249);
-            ClientSize = new Size(1200, 760);
+            BackColor = Color.FromArgb(242, 244, 247);
+            ClientSize = new Size(1260, 820);
+            Controls.Add(tlpMain);
             Controls.Add(grpMetrics);
-            Controls.Add(grpSteps);
-            Controls.Add(grpSorted);
-            Controls.Add(grpOriginal);
             Controls.Add(grpConfig);
             Controls.Add(pnlHeader);
-            MinimumSize = new Size(1120, 700);
+            Font = new Font("Segoe UI", 9F);
+            MinimumSize = new Size(1060, 720);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Odd-Even Sort (Par-Impar) — Análisis y Benchmarking | .NET 10";
+            Text = "Odd-Even Sort - Visualizacion Paso a Paso y Metricas (.NET 10)";
             Load += Form1_Load;
-
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             grpConfig.ResumeLayout(false);
             grpConfig.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numCount).EndInit();
+            grpMetrics.ResumeLayout(false);
+            tlpMetrics.ResumeLayout(false);
+            pnlMetricTime.ResumeLayout(false);
+            pnlMetricTicks.ResumeLayout(false);
+            pnlMetricComparisons.ResumeLayout(false);
+            pnlMetricSwaps.ResumeLayout(false);
+            pnlMetricPasses.ResumeLayout(false);
+            pnlMetricValidation.ResumeLayout(false);
+            tlpMain.ResumeLayout(false);
+            tlpLists.ResumeLayout(false);
             grpOriginal.ResumeLayout(false);
             grpOriginal.PerformLayout();
             grpSorted.ResumeLayout(false);
             grpSorted.PerformLayout();
+            grpVisualizer.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)picVisualizer).EndInit();
+            pnlStepInfo.ResumeLayout(false);
+            pnlPlayback.ResumeLayout(false);
+            pnlPlayback.PerformLayout();
             grpSteps.ResumeLayout(false);
-            grpSteps.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSteps).EndInit();
-            grpMetrics.ResumeLayout(false);
-            pnlMetricValidation.ResumeLayout(false);
-            pnlMetricValidation.PerformLayout();
-            pnlMetricPasses.ResumeLayout(false);
-            pnlMetricPasses.PerformLayout();
-            pnlMetricSwaps.ResumeLayout(false);
-            pnlMetricSwaps.PerformLayout();
-            pnlMetricComparisons.ResumeLayout(false);
-            pnlMetricComparisons.PerformLayout();
-            pnlMetricTicks.ResumeLayout(false);
-            pnlMetricTicks.PerformLayout();
-            pnlMetricTime.ResumeLayout(false);
-            pnlMetricTime.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -818,21 +1057,8 @@
         private Button btnSort;
         private Button btnClear;
         private Label lblStatus;
-        private GroupBox grpOriginal;
-        private Label lblOriginalCount;
-        private TextBox txtOriginal;
-        private GroupBox grpSorted;
-        private Label lblSortedCount;
-        private TextBox txtSorted;
-        private GroupBox grpSteps;
-        private Label lblStepSummary;
-        private DataGridView dgvSteps;
-        private DataGridViewTextBoxColumn colCycle;
-        private DataGridViewTextBoxColumn colPhase;
-        private DataGridViewTextBoxColumn colPair;
-        private DataGridViewTextBoxColumn colAction;
-        private DataGridViewTextBoxColumn colState;
         private GroupBox grpMetrics;
+        private TableLayoutPanel tlpMetrics;
         private Panel pnlMetricTime;
         private Label lblTimeMsTitle;
         private Label lblTimeMsValue;
@@ -851,6 +1077,37 @@
         private Panel pnlMetricValidation;
         private Label lblValidationTitle;
         private Label lblValidationValue;
+        private TableLayoutPanel tlpMain;
+        private TableLayoutPanel tlpLists;
+        private GroupBox grpOriginal;
+        private Label lblOriginalCount;
+        private TextBox txtOriginal;
+        private GroupBox grpSorted;
+        private Label lblSortedCount;
+        private TextBox txtSorted;
+        private GroupBox grpVisualizer;
+        private Panel pnlPlayback;
+        private Button btnResetSteps;
+        private Button btnPrevStep;
+        private Button btnPlayPause;
+        private Button btnNextStep;
+        private Button btnEndSteps;
+        private Label lblSpeed;
+        private ComboBox cmbSpeed;
+        private Label lblStepProgress;
+        private Panel pnlStepInfo;
+        private Label lblCurrentPhase;
+        private Label lblCurrentAction;
+        private PictureBox picVisualizer;
+        private GroupBox grpSteps;
+        private Label lblStepSummary;
+        private DataGridView dgvSteps;
+        private DataGridViewTextBoxColumn colCycle;
+        private DataGridViewTextBoxColumn colPhase;
+        private DataGridViewTextBoxColumn colPair;
+        private DataGridViewTextBoxColumn colAction;
+        private DataGridViewTextBoxColumn colState;
         private OpenFileDialog openFileDialog;
+        private System.Windows.Forms.Timer tmrPlayback;
     }
 }
