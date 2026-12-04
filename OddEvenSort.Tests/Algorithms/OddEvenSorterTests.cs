@@ -1,6 +1,8 @@
-using OddEvenSort.Core;
+using OddEvenSort.Core.Algorithms;
+using OddEvenSort.Core.Data;
+using OddEvenSort.Core.Models;
 
-namespace OddEvenSort.Tests;
+namespace OddEvenSort.Tests.Algorithms;
 
 public class OddEvenSorterTests
 {
@@ -179,16 +181,5 @@ public class OddEvenSorterTests
         var (_, strHeights) = OddEvenSorter.BuildVisualSnapshot(["zebra", "alfa", "alfa", "medio"]);
         Assert.Equal(strHeights[1], strHeights[2]);
         Assert.True(strHeights[1] < strHeights[3] && strHeights[3] < strHeights[0]);
-    }
-
-    [Fact]
-    public void DatasetParser_ParsesAllSupportedTypes()
-    {
-        Assert.Equal([10, -2, 5], DatasetParser.ParseInts("10, -2, 5"));
-        Assert.Equal([1.5, 2.25], DatasetParser.ParseDoubles("1.5; 2.25"));
-        Assert.Equal([10.50m, 3.75m], DatasetParser.ParseDecimals("10.50\n3.75"));
-        Assert.Equal(['Z', 'A', 'M'], DatasetParser.ParseChars("Z, A, M"));
-        Assert.Equal(['O', 'D', 'D'], DatasetParser.ParseChars("ODD"));
-        Assert.Equal(["perro", "gato"], DatasetParser.ParseStrings("perro, gato"));
     }
 }
